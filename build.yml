@@ -1,0 +1,47 @@
+name: Build Windows VST3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (JUCE downloaded automatically)
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DTRIADA_DSP_ONLY=OFF
+      - name: Build Release
+        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 dsp_tests
+      - name: Test DSP
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
+      - name: Verify and package complete VST3 bundle
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = 'build/Triada_artefacts/Release/VST3'
+          $bundles = @(Get-ChildItem -LiteralPath $root -Directory -Filter '*.vst3')
+          if ($bundles.Count -ne 1) { throw 'Expected exactly one VST3 bundle' }
+          $bundle = $bundles[0]
+          $binary = Join-Path $bundle.FullName ('Contents/x86_64-win/' + $bundle.Name)
+          if (!(Test-Path -LiteralPath $binary -PathType Leaf)) { throw 'Missing x64 VST3 binary' }
+          $stream = [IO.File]::OpenRead($binary)
+          $reader = [IO.BinaryReader]::new($stream)
+          try {
+            if ($reader.ReadUInt16() -ne 0x5A4D) { throw 'Invalid MZ header' }
+            $stream.Position = 0x3c
+            $stream.Position = $reader.ReadUInt32()
+            if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x8664) { throw 'Not an AMD64 PE binary' }
+          } finally { $reader.Dispose() }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -LiteralPath $bundle.FullName -DestinationPath dist/Triada-Windows-x64.zip -Force
+          Get-FileHash dist/Triada-Windows-x64.zip -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+      - name: Upload VST3 ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Triada-Windows-x64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
