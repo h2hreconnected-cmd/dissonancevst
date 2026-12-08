@@ -6,9 +6,9 @@
 
 **ADVANCED VOCAL PROCESSOR**
 
-### 1.2 ALPHA — BUILD 06.2 PREVIEW / BLACK EDITION
+### 1.2 ALPHA — BUILD 07.2 PREVIEW / BLACK EDITION
 
-![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_06.2-151515?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_07.2-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
@@ -57,6 +57,7 @@
 | 08.12.2026 | 1.2 ALPHA / Build 03 | Dynamics Update | Предварительная проверка в FL Studio |
 | 08.12.2026 | 1.2 ALPHA / Build 04 Preview | Visual & Precision Update | CI и запуск в FL Studio подтверждены; частичное QA |
 | 08.12.2026 | 1.2 ALPHA / Build 05 Preview | Identity & Precision Update | Патч подготовлен; Windows / DAW ожидаются |
+
 | 08.12.2026 | Build 06 | Studio & Restoration | Две лицензии, ROOM CLEAN |
 | 08.12.2026 | Build 06.1 | Restoration Hotfix | Усиленное подавление |
 | 08.12.2026 | Build 06.2 | Room Clean Visual Update | Пользовательский тест шумоподавления пройден |
@@ -219,3 +220,34 @@
 ## Build 07 — Preset Management Update
 
 Встроенная панель PRESETS: поиск, категории, пользовательские пресеты, избранное, импорт и экспорт `.dspreset`. Файлы хранятся в `%APPDATA%/DISSONANCE/Presets`. Сохраняются параметры APVTS и состояние ROOM CLEAN ON/OFF, но не шумовой профиль или лицензия. DSP не изменён. Windows QA ожидается.
+
+## Build 07.1 — Compilation Hotfix
+
+Исправлен захват SafePointer в асинхронных диалогах импорта и экспорта. Запуск подтверждён пользователем.
+
+## Build 07.2 — Preset Stability Update (08.12.2026)
+
+Кандидат на тестирование: поиск с количеством совпадений, подтверждение удаления, избранное по идентификатору без звёздочки, проверка дубликатов без учёта регистра, сохранение идентификатора пресета и исходных параметров в проекте, индикатор изменений, дата в ABOUT. DSP и идентификаторы параметров не изменены.
+
+### Bug Tracker / Known Issues
+
+| ID | Ошибка | Статус |
+|---|---|---|
+| BUG-001 | Поиск | Изменение внесено, QA ожидается |
+| BUG-002 | Подтверждение удаления | Изменение внесено, QA ожидается |
+| BUG-003 | Удаление из избранного | Изменение внесено, QA ожидается |
+| BUG-004 | Кириллица | Отложено |
+| BUG-005 | Дубликаты | Изменение внесено, QA ожидается |
+| BUG-006 | Название пресета в проекте | Изменение внесено, QA ожидается |
+| BUG-007 | SafePointer / MSVC | Исправлено в 07.1 |
+| BUG-008 | Старая версия VST3 | Старая версия удалена пользователем; повторная проверка ожидается |
+
+### QA / Regression
+
+- EngineTests: 32 конфигурации пройдены локально (g++ C++17).
+- Windows / JUCE / FL Studio: не проверены для 07.2.
+- Проверить поиск, удаление и отмену, избранное после перезапуска, дубликаты, импорт/экспорт, восстановление заводского и пользовательского пресета с ручными изменениями, независимость экземпляров, старые проекты, лицензию, все DSP-модули и ROOM CLEAN.
+
+### Technical limitations / Roadmap
+
+Старые проекты без идентификатора пресета не могут восстановить его название автоматически. Идентификатор пользовательского пресета основан на имени файла; внешнее переименование не отслеживается. Шумовой профиль не сохраняется в проекте. Кириллица, расширенный лимитер и дальнейшее развитие EQ остаются в плане. Изменения 07.2 не считаются подтверждёнными исправлениями до QA.
