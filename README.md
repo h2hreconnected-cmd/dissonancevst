@@ -57,7 +57,6 @@
 | 08.12.2026 | 1.2 ALPHA / Build 03 | Dynamics Update | Предварительная проверка в FL Studio |
 | 08.12.2026 | 1.2 ALPHA / Build 04 Preview | Visual & Precision Update | CI и запуск в FL Studio подтверждены; частичное QA |
 | 08.12.2026 | 1.2 ALPHA / Build 05 Preview | Identity & Precision Update | Патч подготовлен; Windows / DAW ожидаются |
-
 | 08.12.2026 | Build 06 | Studio & Restoration | Две лицензии, ROOM CLEAN |
 | 08.12.2026 | Build 06.1 | Restoration Hotfix | Усиленное подавление |
 | 08.12.2026 | Build 06.2 | Room Clean Visual Update | Пользовательский тест шумоподавления пройден |
