@@ -46,22 +46,22 @@
 | ROOM CLEAN | BETA-лицензия, FFT 2048, три режима, спектр входа/выхода и профиля |
 | AI | Заблокирован |
 
-
 ## История разработки
 
 | Дата | Версия | Название обновления | Статус |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | 07.12.2026 | TRIADA 0.1 | Foundation | Первоначальный прототип |
 | 07–08.12.2026 | 1.1 ALPHA | First Working Build | Запуск в FL Studio подтверждён |
 | 08.12.2026 | 1.2 ALPHA / Build 01 | Black Edition | Запуск подтверждён |
 | 08.12.2026 | 1.2 ALPHA / Build 02 | Interface & Precision Update | Запуск подтверждён |
-| 08.12.2026 | 1.2 ALPHA / Build 03 | Dynamics Update | Предварительная проверка |
-| 08.12.2026 | 1.2 ALPHA / Build 04 | Visual & Precision Update | Частичное QA |
-| 08.12.2026 | 1.2 ALPHA / Build 05 | Identity & Precision Update | Запуск подтверждён |
-| 08.12.2026 | 1.2 ALPHA / Build 06 | Studio & Restoration Update | ROOM CLEAN и две лицензии |
-| 08.12.2026 | 1.2 ALPHA / Build 06.1 | Restoration Hotfix | Усиленное шумоподавление |
-| 08.12.2026 | 1.2 ALPHA / Build 06.2 | Room Clean Visual Update | Ожидается Windows QA |
+| 08.12.2026 | 1.2 ALPHA / Build 03 | Dynamics Update | Предварительная проверка в FL Studio |
+| 08.12.2026 | 1.2 ALPHA / Build 04 Preview | Visual & Precision Update | CI и запуск в FL Studio подтверждены; частичное QA |
+| 08.12.2026 | 1.2 ALPHA / Build 05 Preview | Identity & Precision Update | Патч подготовлен; Windows / DAW ожидаются |
 
+| 08.12.2026 | Build 06 | Studio & Restoration | Две лицензии, ROOM CLEAN |
+| 08.12.2026 | Build 06.1 | Restoration Hotfix | Усиленное подавление |
+| 08.12.2026 | Build 06.2 | Room Clean Visual Update | Пользовательский тест шумоподавления пройден |
+| 08.12.2026 | Build 07 | Preset Management Update | Исходники; Windows QA ожидается |
 
 > Дата начала разработки основана на раннем доступном архиве. Названия Foundation, First Working Build и Interface & Precision Update — ретроспективные обозначения для журнала.
 
@@ -215,3 +215,8 @@
 - Лицензии совместимы с Build 06.1. Ключи не публикуются в README.
 - Автоматический захват, сохранение профиля в проекте и новый лимитер остаются в плане.
 - Windows VST3 и FL Studio требуют проверки.
+
+
+## Build 07 — Preset Management Update
+
+Встроенная панель PRESETS: поиск, категории, пользовательские пресеты, избранное, импорт и экспорт `.dspreset`. Файлы хранятся в `%APPDATA%/DISSONANCE/Presets`. Сохраняются параметры APVTS и состояние ROOM CLEAN ON/OFF, но не шумовой профиль или лицензия. DSP не изменён. Windows QA ожидается.
