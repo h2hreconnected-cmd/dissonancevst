@@ -3,12 +3,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$PWD"
 [[ $(uname -s) == Darwin ]] || { echo 'macOS only'; exit 1; }
-LOG="$HOME/Desktop/DISSONANCE-08.3.3-install.log"
+LOG="$HOME/Desktop/DISSONANCE-08.4.1-install.log"
 exec > >(tee -a "$LOG") 2>&1
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 trap 'echo "Installation failed. See $LOG"; read -r -p "Press Enter to close" _ || true' ERR
-printf '\nDISSONANCE 1.2 ALPHA / BUILD 08.3.3 macOS PREVIEW\n'
+printf '\nDISSONANCE 1.2 ALPHA / BUILD 08.4.1 macOS PREVIEW\n'
 if pgrep -x 'FL Studio' >/dev/null; then echo 'Close FL Studio first.'; read -r -p 'Press Enter to close' _; exit 1; fi
 printf 'Use only bundles downloaded from your trusted DISSONANCE GitHub Actions run.\n'
 read -r -p 'Install, locally sign and remove quarantine from these plugins only? [y/N] ' answer
@@ -16,7 +16,7 @@ read -r -p 'Install, locally sign and remove quarantine from these plugins only?
 found=0
 for format in VST3 AU; do
   if [[ $format == VST3 ]]; then name=DISSONANCE.vst3; folder=VST3; else name=DISSONANCE.component; folder=Components; fi
-  archive="$ROOT/DISSONANCE-08.3.3-macOS-$format.zip"
+  archive="$ROOT/DISSONANCE-08.4.1-macOS-$format.zip"
   source="$ROOT/$name"
   if [[ -f "$archive" ]]; then
     mkdir -p "$TMP/$format"
