@@ -1,4 +1,4 @@
-name: Build macOS Preview 08.3.2
+name: Build macOS Preview 08.3.3
 on:
   workflow_dispatch:
   push:
@@ -33,11 +33,12 @@ jobs:
             codesign --verify --strict "$bundle"
             ditto "$bundle" "staging/$(basename "$bundle")"
           done
-          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.vst3 dist/DISSONANCE-08.3.2-macOS-VST3.zip
-          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.component dist/DISSONANCE-08.3.2-macOS-AU.zip
+          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.vst3 dist/DISSONANCE-08.3.3-macOS-VST3.zip
+          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.component dist/DISSONANCE-08.3.3-macOS-AU.zip
+          ditto -c -k --sequesterRsrc Scripts/Install-DISSONANCE.command dist/DISSONANCE-08.3.3-macOS-Beta-Installer.zip
           (cd dist && shasum -a 256 *.zip > SHA256.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: DISSONANCE-08.3.2-macOS-Preview
+          name: DISSONANCE-08.3.3-macOS-Preview
           path: dist/
           if-no-files-found: error
