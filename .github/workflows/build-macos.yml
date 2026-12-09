@@ -27,7 +27,8 @@ jobs:
           for bundle in "$root/VST3/DISSONANCE.vst3" "$root/AU/DISSONANCE.component"; do
             test -d "$bundle"
             exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$bundle/Contents/Info.plist")
-            lipo -verify_arch x86_64 arm64 "$bundle/Contents/MacOS/$exe"
+            lipo "$bundle/Contents/MacOS/$exe" -verify_arch x86_64 arm64
+            lipo -info "$bundle/Contents/MacOS/$exe"
             codesign --force --sign - "$bundle"
             codesign --verify --strict "$bundle"
             ditto "$bundle" "staging/$(basename "$bundle")"
