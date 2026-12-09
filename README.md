@@ -25,18 +25,7 @@
 
 ## MODULE DEVELOPMENT STATUS
 
-| Модуль | Готовность |
-|---|---|
-| ROOM CLEAN | `█████████████████░░░` 85% |
-| GATE | `██████████░░░░░░░░░░` 50% |
-| PRECISION EQ | `███████████████░░░░░` 75% |
-| COMP — CLEAN | `███████████████░░░░░` 75% |
-| COMP — FET | `████████████░░░░░░░░` 60% |
-| DE-ESSER | `█████████████████░░░` 85% |
-| SATURATION | `████████████░░░░░░░░` 60% |
-| LIMITER | `██████████░░░░░░░░░░` 50% |
-| PRESET MANAGER | `██████████████████░░` 90% |
-| GLOBAL | `███████████████░░░░░` 75% |
+![Готовность модулей: ROOM CLEAN 85%; GATE 50%; PRECISION EQ 75%; COMP — CLEAN 75%; COMP — FET 60%; DE-ESSER 85%; SATURATION 60%; LIMITER 50%; PRESET MANAGER 90%; GLOBAL 75%](Assets/Branding/ModuleProgress.svg)
 
 Предварительная оценка готовности, не процент пройденных тестов. Обновляется после QA.
 
