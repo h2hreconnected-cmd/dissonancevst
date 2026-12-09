@@ -1,0 +1,42 @@
+name: Build macOS Preview 08.3.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [macos-preview]
+permissions:
+  contents: read
+jobs:
+  macos-universal:
+    if: github.ref == 'refs/heads/macos-preview'
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Universal Binary
+        run: cmake -S . -B build -G Xcode -DTRIADA_DSP_ONLY=OFF '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - name: Build VST3, AU and tests
+        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 Triada_AU dsp_tests room_tests
+      - name: Test DSP
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
+      - name: Verify and package bundles
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=build/Triada_artefacts/Release
+          mkdir -p dist staging
+          for bundle in "$root/VST3/DISSONANCE.vst3" "$root/AU/DISSONANCE.component"; do
+            test -d "$bundle"
+            exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$bundle/Contents/Info.plist")
+            lipo -verify_arch x86_64 arm64 "$bundle/Contents/MacOS/$exe"
+            codesign --force --sign - "$bundle"
+            codesign --verify --strict "$bundle"
+            ditto "$bundle" "staging/$(basename "$bundle")"
+          done
+          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.vst3 dist/DISSONANCE-08.3.2-macOS-VST3.zip
+          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.component dist/DISSONANCE-08.3.2-macOS-AU.zip
+          (cd dist && shasum -a 256 *.zip > SHA256.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DISSONANCE-08.3.2-macOS-Preview
+          path: dist/
+          if-no-files-found: error
