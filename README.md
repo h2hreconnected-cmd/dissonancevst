@@ -10,7 +10,7 @@
 
 ### 1.2 ALPHA — BUILD 08.4.3 / BLACK EDITION
 
-![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.2-151515?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.3-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
@@ -39,7 +39,7 @@
 
 | Платформа | Статус |
 |---|---|
-| Windows x64 / VST3 | main · Build 08.4.2, QA ожидается |
+| Windows x64 / VST3 | main · Build 08.4.3, QA ожидается |
 | macOS Universal / VST3 + AU | macos-preview · первый запуск подтверждён |
 
 ## Возможности
@@ -47,7 +47,7 @@
 | Модуль | Текущее состояние |
 | :--- | :--- |
 | Precision EQ | 24 полосы Bell, интерактивный график, Frequency / Gain / Q, спектр PRE / POST |
-| Compressor | CLEAN / FET; FET ожидает QA |
+| Compressor | CLEAN / FET / OPTO; FET и OPTO ожидают звукового QA |
 | De-Esser | Frequency / Threshold / Range, Adaptive, Split / Wide, Listen |
 | Saturation | Drive, Mix, Output |
 | Gate | Threshold, Attack, Release, Range |
@@ -59,6 +59,28 @@
 | ROOM CLEAN | BETA-лицензия; ADAPTIVE SPECTRAL ENGINE, ручное и автоматическое обучение, три режима |
 | GLOBAL | Input, Output, Mix |
 | AI | Заблокирован |
+
+## Научная и инженерная основа
+
+DSP разработан на основе известных методов обработки сигналов. Выбор алгоритмов определяется сохранением естественного вокала, управляемой динамикой и возможностью локальной обработки в реальном времени.
+
+| Модуль | Метод и причина выбора |
+|---|---|
+| ROOM CLEAN | STFT, оценка шума на принципах IMCRA и decision-directed Wiener gain: адаптация к фону и мягкое спектральное подавление. Собственная упрощённая реализация. |
+| PRECISION EQ | Параметрические Bell-фильтры: независимое управление частотой, усилением и добротностью. |
+| COMPRESSOR | CLEAN — цифровая динамическая обработка; FET — обратная связь и нелинейное окрашивание по принципам 1176LN; OPTO — двухстадийное восстановление и память по принципам LA-2A. Аналоговые модели не являются точными схемотехническими эмуляциями. |
+| DE-ESSER | Частотно-селективный детектор и адаптивный порог: подавление сибилянтов с ограничением глубины, Split/Wide. |
+| GATE / LIMITER / SATURATION | Управление огибающей и нелинейная обработка: контроль динамики и тембра. |
+
+**Основные референсы для проверки и развития:**
+
+- [Cohen, 2003 — Improved Minima Controlled Recursive Averaging](https://doi.org/10.1109/TSA.2003.811544).
+- [Martin, 2001 — Noise Power Spectral Density Estimation Based on Optimal Smoothing and Minimum Statistics](https://doi.org/10.1109/89.928915).
+- [Giannoulis, Massberg, Reiss, 2012 — Digital Dynamic Range Compressor Design](https://doi.org/10.17743/jaes.2012.0013).
+- [Audio EQ Cookbook — biquad filters](https://www.w3.org/TR/audio-eq-cookbook/).
+- [Universal Audio](https://www.uaudio.com/) — инженерные референсы 1176LN и LA-2A.
+
+Референсы описывают принципы, а не доказывают качество конкретной реализации. Калибровка, измерения и QA ведутся отдельно: [DSP Architecture](Docs/DSP-ARCHITECTURE.md), [QA](Docs/QA-REGRESSION.md).
 
 ## Документация
 
