@@ -78,3 +78,10 @@
 - [ ] DE-ESSER Split / Wide / Adaptive / Listen.
 - [ ] Preset save / load / import / export / favorites / undo.
 - [ ] ROOM CLEAN and CLEAN / FET regression.
+
+## Build 08.4.3
+- [ ] Windows build and FL Studio launch
+- [ ] CLEAN/FET legacy projects and presets
+- [ ] OPTO attack, short/long release, stereo, mix, modes
+- [ ] GR spectrum overlay and dynamics history
+- [ ] Undo/redo and preset roundtrip

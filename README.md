@@ -8,7 +8,7 @@
 
 **SONIC CHARACTER UPDATE · FET CHARACTER UPDATE**
 
-### 1.2 ALPHA — BUILD 08.4.2 / BLACK EDITION
+### 1.2 ALPHA — BUILD 08.4.3 / BLACK EDITION
 
 ![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.2-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
@@ -94,3 +94,6 @@
 © 2026 РАЗНОГЛАСИЯ
 
 </div>
+
+
+Build 08.4.3: OPTO prototype and compressor gain-reduction visualization; validation pending.

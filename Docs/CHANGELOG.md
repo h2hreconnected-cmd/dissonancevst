@@ -190,3 +190,7 @@
 
 - Начальный проект C++ / JUCE / CMake, базовые DSP-модули и тесты.
 - Подготовка автоматической сборки Windows x64.
+
+## Build 08.4.3 — OPTO CHARACTER UPDATE
+- Independent optical dynamics prototype, COMPRESS/LIMIT, gain and mix.
+- Compressor GR overlay and five-second UI history. Calibration pending.
