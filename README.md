@@ -8,9 +8,9 @@
 
 **SONIC CHARACTER UPDATE · STAGE 3 · macOS PREVIEW**
 
-### 1.2 ALPHA — BUILD 08.3.2 / BLACK EDITION
+### 1.2 ALPHA — BUILD 08.3.3 / BLACK EDITION
 
-![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.3.2-151515?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.3.3-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_AU_Universal-303030?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-macOS_PREVIEW-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-macOS_FIRST_LAUNCH-34734A?style=for-the-badge)
@@ -115,6 +115,7 @@ CI #1 (09.12.2026, 748f29c): конфигурация, компиляция VST3
 | 09.12.2026 | Build 08.3.2 | Preset UI Cleanup | Windows QA ожидается |
 
 | 09.12.2026 | Build 08.3.2 macOS PREVIEW | First macOS Launch | Первый запуск в FL Studio на macOS подтверждён; функциональное QA ожидается |
+|  | Build 08.3.3 |  |  |
 
 > Дата начала разработки основана на раннем доступном архиве. Названия Foundation, First Working Build и Interface & Precision Update — ретроспективные обозначения для журнала.
 
@@ -128,6 +129,8 @@ CI #1 (09.12.2026, 748f29c): конфигурация, компиляция VST3
 - Несколько экземпляров и длительное воспроизведение прошли первичную пользовательскую проверку.
 
 ## Changelog
+
+### Build 08.3.3
 
 ### Build 08.3.2 — macOS PREVIEW / FIRST LAUNCH (09.12.2026)
 
@@ -478,8 +481,3 @@ CI #1 (09.12.2026, 748f29c): конфигурация, компиляция VST3
 © 2026 РАЗНОГЛАСИЯ
 
 </div>
-
-
-## BUILD 08.3.3 — HNOEA EDITION FOR MAC (preview)
-
-09.12.2026 — дополнительная графитово-бирюзовая тема macOS, активируемая отдельным офлайн-ключом через CHANGE LICENSE. Обычные лицензии сохраняют BLACK EDITION; специальная лицензия включает возможности ROOM CLEAN. DSP не изменён. Ключ распространяется отдельно. QA: сборка, VST3/AU, активация, сохранение темы после перезапуска, возврат обычным ключом, проверка всех модулей — ожидаются. BUG-015 остаётся на проверке. Для каждого macOS-билда обязательны установщик соответствующей версии и SHA256.
