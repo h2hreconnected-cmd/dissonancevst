@@ -28,6 +28,8 @@
 |  | Build 08.3.3 |  |  |
 | 09.12.2026 | Build 08.4 | FET Character Update | Локальные DSP-тесты; Windows QA ожидается |
 
+| 09.12.2026 | Build 08.4.1 | Activation Hotfix | CI / QA ожидаются |
+
 > Дата начала разработки основана на раннем доступном архиве. Названия Foundation, First Working Build и Interface & Precision Update — ретроспективные обозначения для журнала.
 
 ## Достигнутые результаты
