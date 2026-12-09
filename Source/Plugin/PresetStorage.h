@@ -1,0 +1,14 @@
+#pragma once
+// Message-thread preset storage; UI callbacks remain in Editor.
+template<class ProcessorType> struct PresetStorage {
+ ProcessorType& p;
+ juce::File presetDir(){return ProcessorType::licenseFile().getParentDirectory().getChildFile("Presets");}
+ juce::File userFile(juce::String n){return presetDir().getChildFile(n+".dspreset");}
+ bool validName(juce::String n){return n.isNotEmpty()&&n.length()<=80&&n==juce::File::createLegalFileName(n)&&!n.endsWithChar('.')&&!n.endsWithChar(' ')&&!n.containsAnyOf("/\\:")&&n!="."&&n!="..";}
+ bool writePreset(juce::File f){juce::XmlElement x("DISSONANCE_PRESET");x.setAttribute("version",1);x.setAttribute("roomEnabled",p.roomEnabled.load());x.setAttribute("roomAdaptive",p.roomAdaptive.load());x.addChildElement(p.state.copyState().createXml().release());return f.getParentDirectory().createDirectory().wasOk()&&f.replaceWithText(x.toString());}
+ bool readPreset(juce::File f){if(!f.existsAsFile()||f.getSize()>1024*1024)return false;auto x=juce::XmlDocument::parse(f);if(!x||!x->hasTagName("DISSONANCE_PRESET")||x->getIntAttribute("version")!=1)return false;auto* child=x->getChildByName(p.state.state.getType().toString());if(!child)return false;auto tree=juce::ValueTree::fromXml(*child);if(!tree.isValid())return false;p.completeFetState(tree);auto expected=p.state.copyState();for(int i=0;i<expected.getNumChildren();++i){auto e=expected.getChild(i);auto v=tree.getChildWithProperty("id",e.getProperty("id"));if(!v.isValid()||!v.hasProperty("value")){auto id=e.getProperty("id").toString();if(!v.isValid()&&(id=="EssAdaptive"||id=="EssWide")){e.setProperty("value",id=="EssAdaptive"?1.f:0.f,nullptr);continue;}return false;}auto* param=p.state.getParameter(e.getProperty("id").toString());float val=float(v.getProperty("value"));if(!param||!std::isfinite(val)||val<param->getNormalisableRange().start||val>param->getNormalisableRange().end)return false;e.setProperty("value",val,nullptr);}p.state.replaceState(expected);p.roomLearn=false;p.roomListen=false;p.essListen=false;p.roomAdaptive.store(x->getBoolAttribute("roomAdaptive",true));p.setRoom(x->getBoolAttribute("roomEnabled"));return true;}
+ juce::File favoritesFile(){return presetDir().getChildFile("favorites.txt");}
+ bool changeFavorite(juce::String n,bool on){auto a=juce::StringArray::fromLines(favoritesFile().loadFileAsString());a.removeEmptyStrings();a.removeString(n);if(on)a.add(n);return presetDir().createDirectory().wasOk()&&favoritesFile().replaceWithText(a.joinIntoString("\n"));}
+ bool duplicate(juce::String n){for(auto f:presetDir().findChildFiles(juce::File::findFiles,false,"*.dspreset"))if(f.getFileNameWithoutExtension().equalsIgnoreCase(n))return true;return false;}
+ bool favorite(juce::String n){return juce::StringArray::fromLines(favoritesFile().loadFileAsString()).contains(n);}
+};

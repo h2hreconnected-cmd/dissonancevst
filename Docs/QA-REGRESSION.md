@@ -71,3 +71,10 @@
 
 - Локально: EngineTests (32 конфигурации и синтетические проверки DE-ESSER), room_tests.
 - [ ] Windows VST3, реальный вокал, Split/Wide, адаптив, наушники, отображение и ввод значений, старые пресеты.
+
+### Build 08.4.2
+
+- [ ] CI / DSP tests.
+- [ ] DE-ESSER Split / Wide / Adaptive / Listen.
+- [ ] Preset save / load / import / export / favorites / undo.
+- [ ] ROOM CLEAN and CLEAN / FET regression.
