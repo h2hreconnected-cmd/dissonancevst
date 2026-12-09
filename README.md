@@ -88,8 +88,9 @@
 | 09.12.2026 | Build 08 Stage 1 | ROOM CLEAN 2.0 | Исходники готовы |
 | 09.12.2026 | Build 08 UI Hotfix | Interface Correction | QA ожидается |
 | 09.12.2026 | Build 08 UI Hotfix 2 | Layout Correction | QA ожидается |
-| 09.12.2026 | Build 08 Stage 2 | Adaptive Spectral Engine | Локальные DSP-тесты пройдены |
-| 09.12.2026 | Build 08 Stage 2 CI Hotfix | Compilation Hotfix | Повторная сборка ожидается |
+| 09.12.2026 | Build 08 Stage 2 | Adaptive Spectral Engine | Пользовательское тестирование пройдено, запуск в FL Studio подтверждён |
+| 09.12.2026 | Build 08 Stage 2 CI Hotfix | Compilation Hotfix | Windows CI #61 пройден |
+| 09.12.2026 | Build 08 Stage 3 | DE-ESSER 2.0 / Typography Update | Локальные DSP-тесты пройдены; Windows QA ожидается |
 
 > Дата начала разработки основана на раннем доступном архиве. Названия Foundation, First Working Build и Interface & Precision Update — ретроспективные обозначения для журнала.
 
@@ -102,11 +103,19 @@
 
 ## Changelog
 
+### Build 08 — Stage 3 · DE-ESSER 2.0 / TYPOGRAPHY UPDATE
+
+- ADAPTIVE SIBILANCE ENGINE: полосовой детектор, относительная оценка сибилянтов, адаптивный порог, Split/Wide Band, автоматическое восстановление, мониторинг остатка.
+- Три регулятора справа; наложение DS на существующий EQ при открытом модуле. Кривая является приближённой визуализацией GR.
+- Segoe UI Bold для кнопок; единицы и округление значений без изменения точности DSP. Логотип и порядок вкладок сохранены.
+- Старые ID и диапазоны EssFreq (2–12 kHz), EssRange (0–30 dB) сохранены для автоматизации; EssAttack/EssRelease сохранены, но больше не управляют DSP.
+- ROOM CLEAN DSP не изменён. Windows/JUCE и визуальное QA ожидаются.
+
 ### Build 08 — Stage 2 CI Hotfix (09.12.2026)
 
 - GitHub Actions Windows x64: Build Release и dsp_tests прошли; room_tests не запущен, поскольку цель отсутствовала в команде сборки. Упаковка VST3 пропущена.
 - В .github/workflows/build.yml добавлена цель room_tests в Build Release. CTest по-прежнему проверяет оба теста. DSP и UI не изменены.
-- Повторная сборка Windows, упаковка VST3 и QA в FL Studio ожидаются.
+- Повторная сборка Windows CI #61 (45ca601) успешна; запуск в FL Studio подтверждён пользователем.
 
 ### Build 08 — Stage 2 · ADAPTIVE SPECTRAL ENGINE (09.12.2026)
 - ROOM CLEAN: автоматическая оценка шума, IMCRA-inspired minimum statistics (не полная реализация IMCRA), мягкая оценка присутствия сигнала, decision-directed Wiener gain, частотное и временное сглаживание.
@@ -268,7 +277,7 @@
 | BUG-009 | DISSONANCE не работает на SEND | Сообщено пользователем; диагностика ожидается |
 | BUG-010 | Грануляция ROOM CLEAN | QA нового алгоритма ожидается |
 | BUG-011 | Форматирование REDUCTION | Исправление внесено; визуальное QA ожидается |
-| BUG-012 | room_tests.exe отсутствует в CI | CI Hotfix внесён; повторная сборка ожидается |
+| BUG-012 | room_tests.exe отсутствует в CI | Закрыт: CI #61 успешно |
 
 ## QA / Regression
 
@@ -312,7 +321,12 @@
 ### Локальные результаты Build 08 Stage 2
 
 - 32 конфигурации EngineTests, ROOM CLEAN smoke test, синтетический белый шум (около 7.1 dB при REDUCTION 12 dB), заморозка профиля — пройдены локально. Windows/JUCE/VST3 и FL Studio, реальный вокал, грануляция, переключение и сохранение — ожидают проверки. BUG-009 SEND не исправлялся.
-- Windows CI: Build Release и dsp_tests прошли; room_tests не запущен. Повторный запуск после CI Hotfix ожидается.
+- Windows CI: Build Release и dsp_tests прошли; room_tests не запущен. Повторный запуск CI #61 успешен; пользователь подтвердил работу ROOM CLEAN и адаптива в FL Studio.
+
+### Stage 3 QA
+
+- Локально: EngineTests (32 конфигурации и синтетические проверки DE-ESSER), room_tests.
+- [ ] Windows VST3, реальный вокал, Split/Wide, адаптив, наушники, отображение и ввод значений, старые пресеты.
 
 ## Technical Limitations
 
