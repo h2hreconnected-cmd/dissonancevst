@@ -6,13 +6,13 @@
 
 **ADVANCED VOCAL PROCESSOR**
 
-**SONIC CHARACTER UPDATE · STAGE 3 · PRESET UI CLEANUP**
+**SONIC CHARACTER UPDATE · STAGE 3 · macOS PREVIEW**
 
 ### 1.2 ALPHA — BUILD 08.3.2 / BLACK EDITION
 
 ![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.3.2-151515?style=for-the-badge)
-![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
-![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
+![Format](https://img.shields.io/badge/FORMAT-VST3_AU_Universal-303030?style=for-the-badge)
+![Platform](https://img.shields.io/badge/PLATFORM-macOS_PREVIEW-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
 
 **Разработка: эти разногласия**
@@ -24,6 +24,16 @@
 </div>
 
 ---
+
+## macOS PREVIEW — BUILD 08.3.2
+
+Разовый эксперимент в ветке `macos-preview`, без изменения основной ветки Windows. Версия 1.2 ALPHA, DSP и идентификаторы параметров сохранены. Цель: Universal Binary (Intel x86_64 + Apple Silicon arm64), VST3 и AU, минимальная целевая версия macOS 11. Фактическая совместимость ожидает проверки.
+
+Сборка: GitHub Actions → Build macOS Preview 08.3.2 → Run workflow → `macos-preview`. Артефакт содержит отдельные ZIP для VST3 и AU и SHA256. Подпись ad hoc, без нотарификации Apple; возможна блокировка Gatekeeper. Не отключайте системную защиту глобально.
+
+Установка после распаковки: `.vst3` в `~/Library/Audio/Plug-Ins/VST3/`, `.component` в `~/Library/Audio/Plug-Ins/Components/`. Перезапустите DAW и выполните повторное сканирование. Для ROOM CLEAN нужна соответствующая бета-лицензия.
+
+QA macOS (ожидается): сборка обеих архитектур, обнаружение VST3/AU, активация, интерфейс, ROOM CLEAN/ADAPTIVE, EQ, DE-ESS/ADAPTIVE, остальные DSP, пресеты, Cmd+Z/Cmd+Shift+Z, сохранение проекта, стабильность. История ниже относится к основной Windows-разработке, если не указано иное.
 
 ## О проекте
 
