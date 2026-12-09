@@ -8,9 +8,9 @@
 
 **SONIC CHARACTER UPDATE · STAGE 3 · PRESET UI CLEANUP**
 
-### 1.2 ALPHA — BUILD 08.3.2 / BLACK EDITION
+### 1.2 ALPHA — BUILD 08.3.3 / BLACK EDITION
 
-![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.3.2-151515?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.3.3-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
@@ -93,6 +93,7 @@
 | 09.12.2026 | Build 08.3 (Stage 3) | DE-ESSER 2.0 / Typography Update | Локальные DSP-тесты пройдены; Windows QA ожидается |
 | 09.12.2026 | Build 08.3.1 | UI / UNDO Hotfix | Пользовательский чек-лист пройден |
 | 09.12.2026 | Build 08.3.2 | Preset UI Cleanup | Windows QA ожидается |
+|  | Build 08.3.3 |  |  |
 
 > Дата начала разработки основана на раннем доступном архиве. Названия Foundation, First Working Build и Interface & Precision Update — ретроспективные обозначения для журнала.
 
@@ -104,6 +105,8 @@
 - Несколько экземпляров и длительное воспроизведение прошли первичную пользовательскую проверку.
 
 ## Changelog
+
+### Build 08.3.3
 
 ### Build 08.3.2 — PRESET UI CLEANUP (09.12.2026)
 
