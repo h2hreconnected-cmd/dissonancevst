@@ -194,3 +194,6 @@
 ## Build 08.4.3 — OPTO CHARACTER UPDATE
 - Independent optical dynamics prototype, COMPRESS/LIMIT, gain and mix.
 - Compressor GR overlay and five-second UI history. Calibration pending.
+
+## Build 08.4.4 — Spectrum refinement
+Frequency interpolation and asymmetric display smoothing, stronger spectrum fill. EQ and dynamics overlays retained. Windows visual QA pending.

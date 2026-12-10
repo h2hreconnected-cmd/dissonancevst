@@ -10,7 +10,7 @@
 
 ### 1.2 ALPHA — BUILD 08.4.3 / BLACK EDITION
 
-![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.3-151515?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.4-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
@@ -39,7 +39,7 @@
 
 | Платформа | Статус |
 |---|---|
-| Windows x64 / VST3 | main · Build 08.4.3, QA ожидается |
+| Windows x64 / VST3 | main · Build 08.4.4, QA ожидается |
 | macOS Universal / VST3 + AU | macos-preview · первый запуск подтверждён |
 
 ## Возможности
@@ -119,3 +119,6 @@ DSP разработан на основе известных методов о�
 
 
 Build 08.4.3: OPTO prototype and compressor gain-reduction visualization; validation pending.
+
+
+**Build 08.4.4 — Spectrum refinement:** interpolated PRE/POST display, asymmetric smoothing and stronger fill. Audio DSP unchanged; visual QA pending.

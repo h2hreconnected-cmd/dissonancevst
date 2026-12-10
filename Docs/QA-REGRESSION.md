@@ -85,3 +85,6 @@
 - [ ] OPTO attack, short/long release, stereo, mix, modes
 - [ ] GR spectrum overlay and dynamics history
 - [ ] Undo/redo and preset roundtrip
+
+## Build 08.4.4
+Pending: Windows build, FL Studio launch, PRE/POST spectrum, EQ nodes, DE-ESS overlay, COMP spectrum/dynamics, ROOM CLEAN regression.
