@@ -23,6 +23,27 @@
 
 ---
 
+> **ACTIVE DEVELOPMENT / ALPHA SOFTWARE**
+>
+> Проект активно разрабатывается. Сборки экспериментальные: возможны ошибки, изменения интерфейса и несовместимость будущих версий. Успешная CI-сборка не означает завершённый звуковой QA.
+
+## Скачать — DOWNLOADS
+
+| Сборка | Загрузка |
+|:---|:---|
+| Windows · 08.4.6 · CI #96 | [GitHub Actions — Artifacts](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/48826657066) |
+| macOS · 08.4.1 Preview · CI #14 | [GitHub Actions — Artifacts](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/48826672802) |
+
+Артефакты CI имеют ограниченный срок хранения. Постоянные релизы будут доступны после публикации в [Releases](https://github.com/h2hreconnected-cmd/dissonancevst/releases).
+
+**Связь / Contact:** [эти разногласия — SoundCloud](https://soundcloud.com/hollalottahash)
+
+**DISSONANCE SERIES:** [BLACK EDITION](https://github.com/h2hreconnected-cmd/dissonancevst) · [FRACTURE](https://github.com/h2hreconnected-cmd/dissonance-fracture) · [WPE](https://github.com/h2hreconnected-cmd/dissonance-wpe)
+
+
+
+---
+
 ## MODULE DEVELOPMENT STATUS
 
 ![Готовность модулей: ROOM CLEAN 85%; GATE 50%; PRECISION EQ 75%; COMP — CLEAN 75%; COMP — FET 60%; DE-ESSER 85%; SATURATION 60%; LIMITER 50%; PRESET MANAGER 90%; GLOBAL 75%](Assets/Branding/ModuleProgress.svg)
