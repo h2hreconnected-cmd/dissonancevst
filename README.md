@@ -6,11 +6,11 @@
 
 **ADVANCED VOCAL PROCESSOR**
 
-**SONIC CHARACTER UPDATE · FET CHARACTER UPDATE**
+**UI SYNC UPDATE**
 
-### 1.2 ALPHA — BUILD 08.4.3 / BLACK EDITION
+### 1.2 ALPHA — BUILD 08.4.5 / BLACK EDITION
 
-![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.4-151515?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.5-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
@@ -39,7 +39,7 @@
 
 | Платформа | Статус |
 |---|---|
-| Windows x64 / VST3 | main · Build 08.4.4, QA ожидается |
+| Windows x64 / VST3 | main · Build 08.4.5, QA ожидается |
 | macOS Universal / VST3 + AU | macos-preview · первый запуск подтверждён |
 
 ## Возможности
@@ -122,3 +122,5 @@ Build 08.4.3: OPTO prototype and compressor gain-reduction visualization; valida
 
 
 **Build 08.4.4 — Spectrum refinement:** interpolated PRE/POST display, asymmetric smoothing and stronger fill. Audio DSP unchanged; visual QA pending.
+
+**Build 08.4.5 — UI SYNC UPDATE:** Russian tooltips, shared tooltip styling, ROOM CLEAN reset icon, explicit FET/OPTO display suffix handling. DSP unchanged; build and visual QA pending.

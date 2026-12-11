@@ -197,3 +197,9 @@
 
 ## Build 08.4.4 — Spectrum refinement
 Frequency interpolation and asymmetric display smoothing, stronger spectrum fill. EQ and dynamics overlays retained. Windows visual QA pending.
+
+## Build 08.4.5 — UI SYNC UPDATE
+- Unified tooltip styling and Russian UTF-8 hints across modules.
+- ROOM CLEAN reset icon uses the existing reset handler.
+- Explicit FET/OPTO suffix handling; existing wordmark and spectrum preserved.
+- DSP unchanged. Build and visual QA pending.

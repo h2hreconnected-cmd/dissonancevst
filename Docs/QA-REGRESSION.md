@@ -88,3 +88,11 @@
 
 ## Build 08.4.4
 Pending: Windows build, FL Studio launch, PRE/POST spectrum, EQ nodes, DE-ESS overlay, COMP spectrum/dynamics, ROOM CLEAN regression.
+
+## Build 08.4.5 — UI SYNC UPDATE
+- [ ] Windows build and FL Studio launch
+- [ ] Russian tooltips across GATE / EQ / CLEAN / FET / OPTO / DE-ESS / SATURATION / LIMITER / GLOBAL / ROOM CLEAN
+- [ ] Tooltip contrast and clipping, including HNOEA theme
+- [ ] ROOM CLEAN reset icon and existing reset behavior
+- [ ] Numeric display and text entry: %, dB, Hz/kHz, ms/us, ratio and Q
+- [ ] Wordmark, spectrum, preset roundtrip, latency and audio regression
