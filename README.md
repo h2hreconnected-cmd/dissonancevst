@@ -82,6 +82,19 @@ DSP разработан на основе известных методов о�
 
 Референсы описывают принципы, а не доказывают качество конкретной реализации. Калибровка, измерения и QA ведутся отдельно: [DSP Architecture](Docs/DSP-ARCHITECTURE.md), [QA](Docs/QA-REGRESSION.md).
 
+## Последнее обновление
+
+**11.12.2026 — Build 08.4.5 · UI SYNC UPDATE**
+
+- Единый стиль всплывающих подсказок и русскоязычные подсказки UTF-8 во всех основных модулях.
+- Иконка сброса профиля шума в ROOM CLEAN с сохранением существующего обработчика.
+- Уточнено форматирование единиц измерения регуляторов FET и OPTO.
+- Фирменный wordmark, спектр PRE / POST и алгоритмы DSP сохранены.
+
+**Статус:** сборка и визуальное тестирование требуют подтверждения.
+
+Полная история обновлений: [CHANGELOG](Docs/CHANGELOG.md).
+
 ## Документация
 
 - [HISTORY](Docs/HISTORY.md)
@@ -116,11 +129,3 @@ DSP разработан на основе известных методов о�
 © 2026 РАЗНОГЛАСИЯ
 
 </div>
-
-
-Build 08.4.3: OPTO prototype and compressor gain-reduction visualization; validation pending.
-
-
-**Build 08.4.4 — Spectrum refinement:** interpolated PRE/POST display, asymmetric smoothing and stronger fill. Audio DSP unchanged; visual QA pending.
-
-**Build 08.4.5 — UI SYNC UPDATE:** Russian tooltips, shared tooltip styling, ROOM CLEAN reset icon, explicit FET/OPTO display suffix handling. DSP unchanged; build and visual QA pending.
