@@ -1,4 +1,5 @@
 name: Build macOS Preview 08.4.1
+run-name: 'BLACK EDITION · macOS · Build #${{ github.run_number }} · Attempt ${{ github.run_attempt }}'
 on:
   workflow_dispatch:
   push:
