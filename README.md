@@ -38,6 +38,12 @@
 
 **Связь / Contact:** [эти разногласия — SoundCloud](https://soundcloud.com/hollalottahash)
 
+## Активация — ACTIVATION
+
+**RU:** Для активации DISSONANCE — BLACK EDITION и получения ключа BETA ROOM CLEAN обращайтесь напрямую к разработчику в личные сообщения на [SoundCloud](https://soundcloud.com/hollalottahash). Ключи выдаются индивидуально.
+
+**EN:** To activate DISSONANCE — BLACK EDITION or obtain a BETA ROOM CLEAN license key, please contact the developer directly via [SoundCloud DMs](https://soundcloud.com/hollalottahash). License keys are issued individually.
+
 **DISSONANCE SERIES:** [BLACK EDITION](https://github.com/h2hreconnected-cmd/dissonancevst) · [WPE](https://github.com/h2hreconnected-cmd/dissonance-wpe)
 
 
