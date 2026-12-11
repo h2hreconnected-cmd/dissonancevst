@@ -96,3 +96,10 @@ Pending: Windows build, FL Studio launch, PRE/POST spectrum, EQ nodes, DE-ESS ov
 - [ ] ROOM CLEAN reset icon and existing reset behavior
 - [ ] Numeric display and text entry: %, dB, Hz/kHz, ms/us, ratio and Q
 - [ ] Wordmark, spectrum, preset roundtrip, latency and audio regression
+
+## Build 08.4.6 — Spectrum control QA (NOT TESTED)
+- PRE показывает только входной спектр; POST только выходной; BOTH оба.
+- BOTH по умолчанию при открытии редактора, активная кнопка подсвечена.
+- Переключатели не перекрывают заголовки и скрываются в ROOM CLEAN, DYNAMICS, ABOUT и до активации.
+- EQ drag/Q, звук и пресеты не изменяются при переключении.
+- Проверить кириллицу подсказок и возврат из DYNAMICS.

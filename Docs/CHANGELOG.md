@@ -203,3 +203,8 @@ Frequency interpolation and asymmetric display smoothing, stronger spectrum fill
 - ROOM CLEAN reset icon uses the existing reset handler.
 - Explicit FET/OPTO suffix handling; existing wordmark and spectrum preserved.
 - DSP unchanged. Build and visual QA pending.
+
+## Build 08.4.6 — SPECTRUM CONTROL UPDATE
+- Добавлены PRE / POST / BOTH, активный режим подсвечивается; BOTH по умолчанию при открытии редактора.
+- Переключатели скрыты в ROOM CLEAN, DYNAMICS и ABOUT. DSP и параметры не изменены.
+- Windows CI и визуальная QA ожидаются.

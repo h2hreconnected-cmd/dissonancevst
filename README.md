@@ -6,11 +6,11 @@
 
 **ADVANCED VOCAL PROCESSOR**
 
-**UI SYNC UPDATE**
+**SPECTRUM CONTROL UPDATE**
 
-### 1.2 ALPHA — BUILD 08.4.5 / BLACK EDITION
+### 1.2 ALPHA — BUILD 08.4.6 / BLACK EDITION
 
-![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.5-151515?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.4.6-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
@@ -39,14 +39,14 @@
 
 | Платформа | Статус |
 |---|---|
-| Windows x64 / VST3 | main · Build 08.4.5, QA ожидается |
+| Windows x64 / VST3 | main · Build 08.4.6, QA ожидается |
 | macOS Universal / VST3 + AU | macos-preview · первый запуск подтверждён |
 
 ## Возможности
 
 | Модуль | Текущее состояние |
 | :--- | :--- |
-| Precision EQ | 24 полосы Bell, интерактивный график, Frequency / Gain / Q, спектр PRE / POST |
+| Precision EQ | 24 полосы Bell, интерактивный график, Frequency / Gain / Q, спектр PRE / POST / BOTH |
 | Compressor | CLEAN / FET / OPTO; FET и OPTO ожидают звукового QA |
 | De-Esser | Frequency / Threshold / Range, Adaptive, Split / Wide, Listen |
 | Saturation | Drive, Mix, Output |
@@ -84,12 +84,11 @@ DSP разработан на основе известных методов о�
 
 ## Последнее обновление
 
-**11.12.2026 — Build 08.4.5 · UI SYNC UPDATE**
+**11.12.2026 — Build 08.4.6 · SPECTRUM CONTROL UPDATE**
 
-- Единый стиль всплывающих подсказок и русскоязычные подсказки UTF-8 во всех основных модулях.
-- Иконка сброса профиля шума в ROOM CLEAN с сохранением существующего обработчика.
-- Уточнено форматирование единиц измерения регуляторов FET и OPTO.
-- Фирменный wordmark, спектр PRE / POST и алгоритмы DSP сохранены.
+- Добавлены переключатели PRE / POST / BOTH для отображения входного и выходного спектров.
+- BOTH выбран по умолчанию; активный режим подсвечивается.
+- Переключение не меняет DSP, параметры EQ или маршрутизацию. Исправления Build 08.4.5 сохранены.
 
 **Статус:** сборка и визуальное тестирование требуют подтверждения.
 
