@@ -150,7 +150,15 @@ DSP разработан на основе известных методов о�
 
 *При поддержке*
 
-**ТЕМНАЯ ТРИАДА · ДЕЛИКЕЙТ · hnoea**
+**ТЕМНАЯ ТРИАДА · [ДЕЛИКЕЙТ](https://soundcloud.com/ecchisoulja) · [HNOEA](https://soundcloud.com/hnoea)**
+
+### B E T A · T E S T E R S
+
+**[ДЕЛИКЕЙТ](https://soundcloud.com/ecchisoulja) · [HNOEA](https://soundcloud.com/hnoea) · [GOTHSCARE](https://soundcloud.com/huntedmydreams) · [СТАС YO YO](https://instagram.com/yunowaitmepls)**
+
+*Благодарность за участие в тестировании и развитии проекта.*
+
+*Special thanks for testing and supporting the development of DISSONANCE.*
 
 © 2026 РАЗНОГЛАСИЯ
 
