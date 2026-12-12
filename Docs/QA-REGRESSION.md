@@ -103,3 +103,9 @@ Pending: Windows build, FL Studio launch, PRE/POST spectrum, EQ nodes, DE-ESS ov
 - Переключатели не перекрывают заголовки и скрываются в ROOM CLEAN, DYNAMICS, ABOUT и до активации.
 - EQ drag/Q, звук и пресеты не изменяются при переключении.
 - Проверить кириллицу подсказок и возврат из DYNAMICS.
+
+## User QA — 08.4.6 (2026-12-12)
+- PASS (subjective): ROOM CLEAN (all beta testers), EQ basic controls, CLEAN/FET/OPTO character, saturation, limiter. PRE/POST/BOTH visible.
+- GATE: threshold and attack initially PASS; release, GR, bypass untested; later reported ineffective, suspended by user decision.
+- ABOUT layout and static quote reported; de-esser range/width enhancement requested.
+- 08.5 changes require fresh runtime QA; no laboratory measurements claimed.

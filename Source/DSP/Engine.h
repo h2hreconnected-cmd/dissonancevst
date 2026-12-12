@@ -10,8 +10,8 @@ struct Engine {FetCompressor fet; OptoCompressor opto; float optoBlend=0; float 
  const float in=db(p.input),out=db(p.output),ceil=db(p.ceiling),drive=db(p.drive),makeup=db(p.makeup),satOut=db(p.satOutput),gateFloor=db(-p.gateRange),fade=coef(3);
  for(int i=0;i<count;++i){float x[2]{},dry[2]{},peak=0;for(int j=0;j<6;++j)wet[j]=float(p.enabled[j])+fade*(wet[j]-float(p.enabled[j]));
  for(int c=0;c<n;++c){dry[c]=std::isfinite(channels[c][i])?channels[c][i]:0;x[c]=dry[c]*in;peak=std::max(peak,std::abs(x[c]));}
- env=smooth(env,peak,peak>env?2:80);bool shut=level(env)<p.gate;gateGain=smooth(gateGain,shut?gateFloor:1,shut?p.gateRelease:p.gateAttack);gateGr=-level(1+wet[0]*(gateGain-1));peak=0;
- for(int c=0;c<n;++c){x[c]*=1+wet[0]*(gateGain-1);float y=x[c];for(auto& b:eq[c])y=b.run(y);x[c]+=wet[1]*(y-x[c]);peak=std::max(peak,std::abs(x[c]));}
+ env=smooth(env,peak,peak>env?2:80);bool shut=level(env)<p.gate;gateGain=smooth(gateGain,shut?gateFloor:1,shut?p.gateRelease:p.gateAttack);gateGr=p.enabled[0]?-level(1+wet[0]*(gateGain-1)):0.f;peak=0;
+ for(int c=0;c<n;++c){if(p.enabled[0])x[c]*=1+wet[0]*(gateGain-1);float y=x[c];for(auto& b:eq[c])y=b.run(y);x[c]+=wet[1]*(y-x[c]);peak=std::max(peak,std::abs(x[c]));}
  float over=level(peak)-p.threshold;float k=p.knee;float r=k>0&&std::abs(over)<k*.5f?(over+k*.5f)*(over+k*.5f)/(2*k):std::max(0.f,over);float target=db(-r*(1-1/std::max(1.f,p.ratio)));compGain=smooth(compGain,target,target<compGain?p.attack:p.release);float fy[2]{};fet.process(x,fy,n,sr,p.fetInput,p.fetOutput,p.fetAttack,p.fetRelease,p.fetRatio,p.fetMix);fetBlend=float(p.fetMode)+fade*(fetBlend-float(p.fetMode));float oy[2]{};opto.process(x,oy,n,sr,p.optoReduction,p.optoGain,p.optoMix,p.optoLimit);optoBlend=float(p.optoMode)+fade*(optoBlend-float(p.optoMode));gr=(((-level(compGain))*(1-fetBlend)-fet.gainDb*fetBlend)*(1-optoBlend)-opto.gainDb*optoBlend)*wet[2];
  for(int c=0;c<n;++c){float clean=x[c]*p.compMix*(compGain*makeup-1);x[c]+=wet[2]*((clean*(1-fetBlend)+(fy[c]-x[c])*fetBlend)*(1-optoBlend)+(oy[c]-x[c])*optoBlend);}
  deEsser.analyze(x,n,p,sr,wet[3]);essGr=deEsser.essGr;peak=0;
