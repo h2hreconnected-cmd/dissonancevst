@@ -225,3 +225,6 @@ Frequency interpolation and asymmetric display smoothing, stronger spectrum fill
 
 ## 08.5 — Precision & Identity (2026-12-12)
 - Windows first implementation: ABOUT layout, larger cat, scrolling quote, branding, GATE suspended (legacy parameters retained), expanded EQ graph, adjustable de-esser frequency and Q. Advanced EQ filter types and contextual controls pending. Runtime QA pending.
+
+## 08.5.1 — Precision Hotfix
+- EQ contextual controls, seven filter types and per-band bypass; de-esser draggable width handles; ABOUT layout, cat and compact latency display; Room Clean spectrum gradient. Runtime QA pending. Solo, tilt and slope selection pending.
