@@ -14,6 +14,10 @@
 - Статус: изменения исходников внесены; компиляция и визуальный QA ожидают подтверждения.
 
 
+### Build 08.4.2 — MODULAR ARCHITECTURE UPDATE
+
+- DE-ESSER DSP и общие DSP-типы вынесены в отдельные файлы; операции хранения пресетов отделены от UI. ROOM CLEAN уже изолирован. Изменение звучания не планируется; CI и QA ожидаются.
+
 ### Build 08.4.1 — ACTIVATION HOTFIX
 
 - Нормализация ввода лицензии, отдельные сообщения об ошибках записи и проверки, исправление расположения полей ABOUT. DSP без изменений. CI и QA ожидаются.
@@ -200,3 +204,31 @@
 
 - Начальный проект C++ / JUCE / CMake, базовые DSP-модули и тесты.
 - Подготовка автоматической сборки Windows x64.
+
+## Build 08.4.3 — OPTO CHARACTER UPDATE
+- Independent optical dynamics prototype, COMPRESS/LIMIT, gain and mix.
+- Compressor GR overlay and five-second UI history. Calibration pending.
+
+## Build 08.4.4 — Spectrum refinement
+Frequency interpolation and asymmetric display smoothing, stronger spectrum fill. EQ and dynamics overlays retained. Windows visual QA pending.
+
+## Build 08.4.5 — UI SYNC UPDATE
+- Unified tooltip styling and Russian UTF-8 hints across modules.
+- ROOM CLEAN reset icon uses the existing reset handler.
+- Explicit FET/OPTO suffix handling; existing wordmark and spectrum preserved.
+- DSP unchanged. Build and visual QA pending.
+
+## Build 08.4.6 — SPECTRUM CONTROL UPDATE
+- Добавлены PRE / POST / BOTH, активный режим подсвечивается; BOTH по умолчанию при открытии редактора.
+- Переключатели скрыты в ROOM CLEAN, DYNAMICS и ABOUT. DSP и параметры не изменены.
+- Windows CI и визуальная QA ожидаются.
+
+## 08.5 — Precision & Identity (2026-12-12)
+- Windows first implementation: ABOUT layout, larger cat, scrolling quote, branding, GATE suspended (legacy parameters retained), expanded EQ graph, adjustable de-esser frequency and Q. Advanced EQ filter types and contextual controls pending. Runtime QA pending.
+
+## 08.5.1 — Precision Hotfix
+- EQ contextual controls, seven filter types and per-band bypass; de-esser draggable width handles; ABOUT layout, cat and compact latency display; Room Clean spectrum gradient. Runtime QA pending. Solo, tilt and slope selection pending.
+
+## 13.12.2026 — 08.5.2 / PRECISION EQ UPDATE
+
+Windows CI #117 SUCCESS (`7ff70af`). GATE removed; 24-band EQ with 9 types, 12–48 dB/oct, SOLO, control bar and dB scale; ABOUT layout and cat tooltip; 30 new factory presets (beta QA). SEND PASS confirmed by developer. ROOM CLEAN and compressor character previously confirmed by users; latest EQ runtime QA pending. macOS parity pending.

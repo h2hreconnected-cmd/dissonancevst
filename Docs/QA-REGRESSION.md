@@ -71,3 +71,45 @@
 
 - Локально: EngineTests (32 конфигурации и синтетические проверки DE-ESSER), room_tests.
 - [ ] Windows VST3, реальный вокал, Split/Wide, адаптив, наушники, отображение и ввод значений, старые пресеты.
+
+### Build 08.4.2
+
+- [ ] CI / DSP tests.
+- [ ] DE-ESSER Split / Wide / Adaptive / Listen.
+- [ ] Preset save / load / import / export / favorites / undo.
+- [ ] ROOM CLEAN and CLEAN / FET regression.
+
+## Build 08.4.3
+- [ ] Windows build and FL Studio launch
+- [ ] CLEAN/FET legacy projects and presets
+- [ ] OPTO attack, short/long release, stereo, mix, modes
+- [ ] GR spectrum overlay and dynamics history
+- [ ] Undo/redo and preset roundtrip
+
+## Build 08.4.4
+Pending: Windows build, FL Studio launch, PRE/POST spectrum, EQ nodes, DE-ESS overlay, COMP spectrum/dynamics, ROOM CLEAN regression.
+
+## Build 08.4.5 — UI SYNC UPDATE
+- [ ] Windows build and FL Studio launch
+- [ ] Russian tooltips across GATE / EQ / CLEAN / FET / OPTO / DE-ESS / SATURATION / LIMITER / GLOBAL / ROOM CLEAN
+- [ ] Tooltip contrast and clipping, including HNOEA theme
+- [ ] ROOM CLEAN reset icon and existing reset behavior
+- [ ] Numeric display and text entry: %, dB, Hz/kHz, ms/us, ratio and Q
+- [ ] Wordmark, spectrum, preset roundtrip, latency and audio regression
+
+## Build 08.4.6 — Spectrum control QA (NOT TESTED)
+- PRE показывает только входной спектр; POST только выходной; BOTH оба.
+- BOTH по умолчанию при открытии редактора, активная кнопка подсвечена.
+- Переключатели не перекрывают заголовки и скрываются в ROOM CLEAN, DYNAMICS, ABOUT и до активации.
+- EQ drag/Q, звук и пресеты не изменяются при переключении.
+- Проверить кириллицу подсказок и возврат из DYNAMICS.
+
+## User QA — 08.4.6 (2026-12-12)
+- PASS (subjective): ROOM CLEAN (all beta testers), EQ basic controls, CLEAN/FET/OPTO character, saturation, limiter. PRE/POST/BOTH visible.
+- GATE: threshold and attack initially PASS; release, GR, bypass untested; later reported ineffective, suspended by user decision.
+- ABOUT layout and static quote reported; de-esser range/width enhancement requested.
+- 08.5 changes require fresh runtime QA; no laboratory measurements claimed.
+
+## 13.12.2026 — 08.5.2 / PRECISION EQ UPDATE
+
+Windows CI #117 SUCCESS (`7ff70af`). GATE removed; 24-band EQ with 9 types, 12–48 dB/oct, SOLO, control bar and dB scale; ABOUT layout and cat tooltip; 30 new factory presets (beta QA). SEND PASS confirmed by developer. ROOM CLEAN and compressor character previously confirmed by users; latest EQ runtime QA pending. macOS parity pending.
