@@ -42,3 +42,7 @@
 ## macOS
 
 09.12.2026 — первый запуск в FL Studio подтверждён пользователем; установщик и локальная подпись Ad Hoc.
+
+## 13.12.2026 — 08.5.2 / PRECISION EQ UPDATE
+
+Windows CI #117 SUCCESS (`7ff70af`). GATE removed; 24-band EQ with 9 types, 12–48 dB/oct, SOLO, control bar and dB scale; ABOUT layout and cat tooltip; 30 new factory presets (beta QA). SEND PASS confirmed by developer. ROOM CLEAN and compressor character previously confirmed by users; latest EQ runtime QA pending. macOS parity pending.

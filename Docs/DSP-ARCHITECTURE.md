@@ -17,4 +17,12 @@
 
 ## FET
 
-Архитектура будет опубликована после QA.
+FET: быстрый компрессор с нелинейным характером, не точная схемотехническая эмуляция. CLEAN — цифровая огибающая и gain smoothing; OPTO — программно-зависимое восстановление.
+
+## PRECISION EQ
+
+24 каскада IIR на канал; Bell, Low/High Cut, Notch, Band Pass, Low/High Shelf, Tilt Shelf, Flat Tilt. Срезы 12–48 dB/oct; каскадные секции с Butterworth Q для повышенной крутизны. SOLO — отдельный мониторинг выбранной области до последующей динамической обработки, сглаживание 8 мс, без сохранения в пресет. Точность Flat Tilt и переходов требует QA.
+
+## Signal flow
+
+ROOM CLEAN → Input → EQ → COMP → DE-ESSER → SATURATION → Output → LIMITER → Global Mix. GATE отключён; legacy state сохранён. PRE/POST отображают вход/выход цепочки, не отдельного EQ.
