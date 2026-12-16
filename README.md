@@ -183,3 +183,7 @@ DSP разработан на основе известных методов о�
 © 2026 РАЗНОГЛАСИЯ
 
 </div>
+
+## macOS Installer — FL Studio / Logic Pro
+
+Extract the installer ZIP, place the selected VST3/AU ZIP beside Install-DISSONANCE.command, close both DAWs and run the script. Select 1 (VST3), 2 (AU), or 3 (both). Confirm local signing and quarantine removal for trusted bundles only. AU validation runs automatically; VST3 architecture and signature are verified, with host scanning required. Log: ~/Desktop/DISSONANCE-08.5.2-install.log. Installer runtime QA pending.
