@@ -232,3 +232,7 @@ Frequency interpolation and asymmetric display smoothing, stronger spectrum fill
 ## 13.12.2026 — 08.5.2 / PRECISION EQ UPDATE
 
 Windows CI #117 SUCCESS (`7ff70af`). GATE removed; 24-band EQ with 9 types, 12–48 dB/oct, SOLO, control bar and dB scale; ABOUT layout and cat tooltip; 30 new factory presets (beta QA). SEND PASS confirmed by developer. ROOM CLEAN and compressor character previously confirmed by users; latest EQ runtime QA pending. macOS parity pending.
+
+## 16.12.2026 — Cross-platform release preparation
+
+Windows #118 SUCCESS; macOS #28 SUCCESS after JUCE_WINDOWS platform guard fix. macOS #29 adds native AU validation for Logic Pro; result pending. Release assets planned separately for Windows VST3, macOS VST3 and macOS AU, plus installer and provenance. No DSP changes.

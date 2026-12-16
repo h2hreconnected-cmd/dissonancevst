@@ -6,13 +6,13 @@
 
 **ADVANCED VOCAL PROCESSOR**
 
-**PRECISION EQ UPDATE**
+**PRECISION EQ & CROSS-PLATFORM UPDATE**
 
 ### 1.2 ALPHA — BUILD 08.5.2 / BLACK EDITION
 
 ![Version](https://img.shields.io/badge/VERSION-1.2_ALPHA_BUILD_08.5.2-151515?style=for-the-badge)
-![Format](https://img.shields.io/badge/FORMAT-VST3_x64-303030?style=for-the-badge)
-![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-202020?style=for-the-badge)
+![Format](https://img.shields.io/badge/FORMAT-VST3%20%2F%20AU-303030?style=for-the-badge)
+![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS%20%2F%20macOS-202020?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-505050?style=for-the-badge)
 
 **Разработка: эти разногласия**
@@ -31,10 +31,11 @@
 
 | Сборка | Загрузка |
 |:---|:---|
-| Windows · 08.5.2 · CI #117 | [GitHub Actions — Artifacts](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/49085337864) |
-| macOS · 08.4.1 Preview · CI #14 | [GitHub Actions — Artifacts](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/48826672802) |
+| Windows · 08.5.2 · CI #118 | [GitHub Actions — Artifacts](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/49164450143) |
+| macOS Universal · 08.5.2 · VST3 + AU · CI #28 | [GitHub Actions — Artifacts](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/49167124647) |
+| macOS · Logic Pro AU validation · CI #29 | [GitHub Actions — Validation](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/49821541158) |
 
-Артефакты CI имеют ограниченный срок хранения. Постоянные релизы будут доступны после публикации в [Releases](https://github.com/h2hreconnected-cmd/dissonancevst/releases).
+Артефакты CI имеют ограниченный срок хранения. Постоянные релизы доступны в [Releases](https://github.com/h2hreconnected-cmd/dissonancevst/releases).
 
 **Связь / Contact:** [эти разногласия — SoundCloud](https://soundcloud.com/hollalottahash)
 
@@ -60,14 +61,14 @@
 
 **DISSONANCE** — локальный вокальный VST3-процессор, разрабатываемый для записи, сведения и творческой обработки голоса. Проект объединяет эквализацию, динамическую обработку и сатурацию в едином интерфейсе 1240 × 400 px с матовой чёрно-серой палитрой.
 
-Основная целевая DAW — FL Studio 26. Проект находится на стадии ALPHA: функциональность и внешний вид продолжают развиваться.
+Основная целевая DAW — FL Studio 26. Logic Pro — новая целевая DAW для AU v2; runtime QA ожидается. Проект находится на стадии ALPHA: функциональность и внешний вид продолжают развиваться.
 
 ## Платформы
 
 | Платформа | Статус |
 |---|---|
 | Windows x64 / VST3 | main · Build 08.5.2, CI #117 SUCCESS; runtime QA pending |
-| macOS Universal / VST3 + AU | macos-preview · первый запуск подтверждён |
+| macOS Universal / VST3 + AU | macos-preview · 08.5.2, CI #28 SUCCESS; AU validation #29 pending |
 
 ## Возможности
 
@@ -115,7 +116,7 @@ DSP разработан на основе известных методов о�
 
 ## Последнее обновление
 
-### 13.12.2026 — Build 08.5.2 · PRECISION EQ UPDATE
+### 13.12.2026 — Build 08.5.2 · PRECISION EQ & CROSS-PLATFORM UPDATE
 
 - Windows CI #117 SUCCESS. SOLO BAND, каскады, SLOPE, TILT, новые иконки и шкала dB; runtime QA ожидается.
 - GATE удалён из интерфейса и активной обработки; legacy параметры сохранены.
@@ -183,3 +184,7 @@ DSP разработан на основе известных методов о�
 © 2026 РАЗНОГЛАСИЯ
 
 </div>
+
+## Logic Pro / Audio Units
+
+macOS Universal includes `DISSONANCE.component` (AU v2) and `DISSONANCE.vst3`. Install AU to `~/Library/Audio/Plug-Ins/Components/`, then rescan in Logic Pro Plug-in Manager. Intel and Apple Silicon binaries are packaged together; ad-hoc signing, no Apple notarization. Build #28 compiled both formats; native auval gate introduced in #29. Logic Pro runtime QA pending.

@@ -58,7 +58,18 @@ jobs:
             artifact="$(gh api "repos/$GH_REPO/actions/runs/$run/artifacts" --jq '[.artifacts[] | select(.expired==false)] | if length==1 then .[0].name else error("Expected exactly one active artifact") end')"
             mkdir -p "payload/$platform"
             gh run download "$run" --name "$artifact" --dir "payload/$platform"
-            (cd "payload/$platform" && zip -qry "../../assets/DISSONANCE-BLACK-$TAG-$platform.zip" .)
+            if [[ "$platform" == macOS ]]; then
+              for format in VST3 AU Beta-Installer; do
+                src="payload/$platform/DISSONANCE-08.5.2-macOS-$format.zip"
+                test -f "$src"
+                cp "$src" "assets/DISSONANCE-BLACK-$TAG-macOS-$format.zip"
+              done
+              test -f "payload/$platform/AU-Validation.txt"
+              grep -q 'AU VALIDATION SUCCEEDED' "payload/$platform/AU-Validation.txt"
+              cp "payload/$platform/AU-Validation.txt" assets/
+            else
+              (cd "payload/$platform" && zip -qry "../../assets/DISSONANCE-BLACK-$TAG-$platform.zip" .)
+            fi
             printf '%s: run %s, commit %s\n' "$platform" "$run" "$sha" >> provenance.txt
           }
           package "$WIN_RUN" main .github/workflows/build.yml Windows-x64
