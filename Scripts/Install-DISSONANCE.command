@@ -28,8 +28,27 @@ banner() {
 status() { paint '32' "[ OK ] $*"; }
 warn() { paint '33' "[ !! ] $*"; }
 TMP=$(mktemp -d)
+pending_dest=''
+pending_backup=''
+rollback_pending() {
+  if [[ -n "$pending_dest" ]]; then
+    rm -rf "$pending_dest"
+    if [[ -n "$pending_backup" && -e "$pending_backup" ]]; then
+      mv "$pending_backup" "$pending_dest"
+    fi
+    pending_dest=''
+    pending_backup=''
+  fi
+}
+cancel_install() {
+  trap '' INT TERM
+  rollback_pending
+  printf '\n[ CANCELLED ] Installation stopped. Previously completed formats remain installed.\n'
+  exit 130
+}
 trap 'rm -rf "$TMP"' EXIT
-trap 'echo "Installation failed. See $LOG"; read -r -p "Press Enter to close" _ || true' ERR
+trap cancel_install INT TERM
+trap 'rollback_pending; echo "Installation failed. See $LOG"; read -r -p "Press Enter to close" _ || true' ERR
 banner
 if pgrep -x 'FL Studio' >/dev/null; then echo 'Close FL Studio first.'; read -r -p 'Press Enter to close' _; exit 1; fi
 if pgrep -x 'Logic Pro' >/dev/null; then echo 'Close Logic Pro first.'; read -r -p 'Press Enter to close' _; exit 1; fi
@@ -37,17 +56,19 @@ paint '33' 'SELECT PLUGIN FORMAT'
 paint '37' '  [1] VST3   / FL Studio'
 paint '37' '  [2] AU     / Logic Pro'
 paint '37' '  [3] BOTH   / Universal installation'
+paint '90' '  [0] CANCEL INSTALLATION'
 rule
-read -r -p 'Select format [1/2/3]: ' choice
+read -r -p 'Select format [1/2/3/0]: ' choice
 case "$choice" in
   1) formats=(VST3);;
   2) formats=(AU);;
   3) formats=(VST3 AU);;
+  0) cancel_install;;
   *) echo 'Invalid selection'; exit 1;;
 esac
 printf 'Use only bundles downloaded from your trusted DISSONANCE GitHub Actions run.\n'
 read -r -p 'Install, locally sign and remove quarantine from these plugins only? [y/N] ' answer
-[[ "$answer" == y || "$answer" == Y ]] || exit 0
+[[ "$answer" == y || "$answer" == Y ]] || cancel_install
 found=0
 for format in "${formats[@]}"; do
   if [[ $format == VST3 ]]; then name=DISSONANCE.vst3; folder=VST3; else name=DISSONANCE.component; folder=Components; fi
@@ -84,10 +105,14 @@ for format in "${formats[@]}"; do
     backup="$HOME/Library/Application Support/DISSONANCE/Installer Backups/$(date +%Y%m%d-%H%M%S)-$$/$folder"
     mkdir -p "$backup"
     mv "$dest" "$backup/"
+    pending_backup="$backup/$name"
     echo "Previous bundle backed up: $backup"
   fi
+  pending_dest="$dest"
   ditto "$stage" "$dest"
   codesign --verify --deep --strict --verbose=2 "$dest"
+  pending_dest=""
+  pending_backup=""
   status "Installed: $dest"
   if [[ -e "/Library/Audio/Plug-Ins/$folder/$name" ]]; then echo "WARNING: system-wide duplicate exists: /Library/Audio/Plug-Ins/$folder/$name"; fi
 done
