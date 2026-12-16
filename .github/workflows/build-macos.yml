@@ -50,9 +50,35 @@ jobs:
           set -euo pipefail
           mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
           ditto staging/DISSONANCE.component "$HOME/Library/Audio/Plug-Ins/Components/DISSONANCE.component"
+          component="$HOME/Library/Audio/Plug-Ins/Components/DISSONANCE.component"
+          plist="$component/Contents/Info.plist"
+          plutil -lint "$plist"
+          /usr/libexec/PlistBuddy -c 'Print :AudioComponents' "$plist"
+          type=$(/usr/libexec/PlistBuddy -c 'Print :AudioComponents:0:type' "$plist")
+          subtype=$(/usr/libexec/PlistBuddy -c 'Print :AudioComponents:0:subtype' "$plist")
+          manufacturer=$(/usr/libexec/PlistBuddy -c 'Print :AudioComponents:0:manufacturer' "$plist")
+          test "$type" = aufx
+          test "$subtype" = Tv01
+          test "$manufacturer" = Tria
+          codesign --verify --deep --strict "$component"
           killall AudioComponentRegistrar 2>/dev/null || true
-          auval -v aufx Tv01 Tria | tee dist/AU-Validation.txt
+          for attempt in {1..12}; do
+            auval -a > dist/AU-Registry.txt 2>&1 || true
+            if grep -Eq "^ *$type +$subtype +$manufacturer([[:space:]]|$)" dist/AU-Registry.txt; then break; fi
+            sleep 5
+          done
+          cat dist/AU-Registry.txt
+          auval -v "$type" "$subtype" "$manufacturer" 2>&1 | tee dist/AU-Validation.txt
           grep -q 'AU VALIDATION SUCCEEDED' dist/AU-Validation.txt
+      - name: Upload AU diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AU-validation-diagnostics
+          path: |
+            dist/AU-Registry.txt
+            dist/AU-Validation.txt
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: DISSONANCE-08.5.2-macOS-Preview
