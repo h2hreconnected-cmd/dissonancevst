@@ -44,6 +44,15 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.component dist/DISSONANCE-08.5.2-macOS-AU.zip
           ditto -c -k --sequesterRsrc Scripts/Install-DISSONANCE.command dist/DISSONANCE-08.5.2-macOS-Beta-Installer.zip
           (cd dist && shasum -a 256 *.zip > SHA256.txt)
+      - name: Validate Audio Unit for Logic Pro
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
+          ditto staging/DISSONANCE.component "$HOME/Library/Audio/Plug-Ins/Components/DISSONANCE.component"
+          killall AudioComponentRegistrar 2>/dev/null || true
+          auval -v aufx Tv01 Tria | tee dist/AU-Validation.txt
+          grep -q 'AU VALIDATION SUCCEEDED' dist/AU-Validation.txt
       - uses: actions/upload-artifact@v4
         with:
           name: DISSONANCE-08.5.2-macOS-Preview

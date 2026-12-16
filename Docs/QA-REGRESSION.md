@@ -113,3 +113,7 @@ Pending: Windows build, FL Studio launch, PRE/POST spectrum, EQ nodes, DE-ESS ov
 ## 13.12.2026 — 08.5.2 / PRECISION EQ UPDATE
 
 Windows CI #117 SUCCESS (`7ff70af`). GATE removed; 24-band EQ with 9 types, 12–48 dB/oct, SOLO, control bar and dB scale; ABOUT layout and cat tooltip; 30 new factory presets (beta QA). SEND PASS confirmed by developer. ROOM CLEAN and compressor character previously confirmed by users; latest EQ runtime QA pending. macOS parity pending.
+
+## macOS / Logic Pro compatibility audit
+
+Build #27: Clang rejected JUCE_WINDOWS as a C++ expression in two licensing checks. Build #28: platform guard fixed, CI SUCCESS. Source audit: platform macros in Processor and Editor; matching mono/stereo layouts supported. Added native auval gate for aufx Tv01 Tria; result pending. Logic Pro runtime, automation, state recall, latency compensation and Intel runtime remain unverified. No DSP or licensing policy changes in validation update.
