@@ -4,14 +4,40 @@ cd "$(dirname "$0")"
 ROOT="$PWD"
 [[ $(uname -s) == Darwin ]] || { echo 'macOS only'; exit 1; }
 LOG="$HOME/Desktop/DISSONANCE-08.5.2-install.log"
+USE_COLOR=0
+[[ -t 1 && "${TERM:-dumb}" != dumb ]] && USE_COLOR=1
 exec > >(tee -a "$LOG") 2>&1
+paint() {
+  local color="$1"; shift
+  if [[ "$USE_COLOR" == 1 ]]; then printf '\033[%sm%s\033[0m\n' "$color" "$*"; else printf '%s\n' "$*"; fi
+}
+rule() { paint '90' '----------------------------------------------------------'; }
+banner() {
+  printf '\n'
+  rule
+  paint '1;97' '███  ███ ████ ████  ██  █  █  ██  █  █  ███ ████
+█  █  █  █    █    █  █ ██ █ █  █ ██ █ █    █   
+█  █  █  ████ ████ █  █ █ ██ ████ █ ██ █    ███ 
+█  █  █     █    █ █  █ █  █ █  █ █  █ █    █   
+███  ███ ████ ████  ██  █  █ █  █ █  █  ███ ████'
+  paint '33' 'B L A C K   E D I T I O N'
+  paint '90' 'ADVANCED VOCAL PROCESSOR / macOS UNIVERSAL'
+  paint '37' '1.2 ALPHA  /  BUILD 08.5.2'
+  rule
+}
+status() { paint '32' "[ OK ] $*"; }
+warn() { paint '33' "[ !! ] $*"; }
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 trap 'echo "Installation failed. See $LOG"; read -r -p "Press Enter to close" _ || true' ERR
-printf '\nDISSONANCE 1.2 ALPHA / BUILD 08.5.2 macOS PREVIEW\n'
+banner
 if pgrep -x 'FL Studio' >/dev/null; then echo 'Close FL Studio first.'; read -r -p 'Press Enter to close' _; exit 1; fi
 if pgrep -x 'Logic Pro' >/dev/null; then echo 'Close Logic Pro first.'; read -r -p 'Press Enter to close' _; exit 1; fi
-printf '\n1) VST3 (FL Studio)\n2) AU (Logic Pro)\n3) BOTH\n'
+paint '33' 'SELECT PLUGIN FORMAT'
+paint '37' '  [1] VST3   / FL Studio'
+paint '37' '  [2] AU     / Logic Pro'
+paint '37' '  [3] BOTH   / Universal installation'
+rule
 read -r -p 'Select format [1/2/3]: ' choice
 case "$choice" in
   1) formats=(VST3);;
@@ -62,12 +88,13 @@ for format in "${formats[@]}"; do
   fi
   ditto "$stage" "$dest"
   codesign --verify --deep --strict --verbose=2 "$dest"
-  echo "Installed: $dest"
+  status "Installed: $dest"
   if [[ -e "/Library/Audio/Plug-Ins/$folder/$name" ]]; then echo "WARNING: system-wide duplicate exists: /Library/Audio/Plug-Ins/$folder/$name"; fi
 done
 if [[ $found == 0 ]]; then echo 'No plugin bundles found. Place the original VST3/AU ZIP files beside this script.'; read -r -p 'Press Enter to close' _; exit 1; fi
 if [[ "$choice" == 2 || "$choice" == 3 ]]; then
-  echo 'Validating Audio Unit...'
+  rule
+  paint '33' 'AUDIO UNIT VALIDATION'
   killall AudioComponentRegistrar 2>/dev/null || true
   for attempt in {1..12}; do
     if auval -a 2>/dev/null | grep -E '^ *aufx +Tv01 +Tria([[:space:]]|$)' >/dev/null; then break; fi
@@ -75,15 +102,19 @@ if [[ "$choice" == 2 || "$choice" == 3 ]]; then
   done
   if auval -v aufx Tv01 Tria > "$TMP/auval.log" 2>&1 && grep -q 'AU VALIDATION SUCCEEDED' "$TMP/auval.log"; then
     cat "$TMP/auval.log"
-    echo 'AU VALIDATION PASS'
+    status 'AU VALIDATION PASS'
   else
     cat "$TMP/auval.log"
-    echo "AU installed but validation FAILED. Open Logic Pro > Settings > Plug-in Manager > Reset & Rescan Selection. See $LOG"
+    warn "AU installed but validation FAILED. Open Logic Pro > Settings > Plug-in Manager > Reset & Rescan Selection. See $LOG"
     read -r -p 'Press Enter to close' _
     exit 2
   fi
 fi
 if [[ "$choice" == 1 || "$choice" == 3 ]]; then echo 'VST3 installed and signature/architectures verified. Open FL Studio > Manage plugins > Find installed plugins.'; fi
 if [[ "$choice" == 2 || "$choice" == 3 ]]; then echo 'Open Logic Pro > Settings > Plug-in Manager; find DISSONANCE under Triada.'; fi
-echo 'Done. Host runtime testing is still required.'
+rule
+status 'INSTALLATION COMPLETE'
+paint '90' 'Host runtime testing is still required.'
+paint '90' "Log: $LOG"
+rule
 read -r -p 'Press Enter to close' _
