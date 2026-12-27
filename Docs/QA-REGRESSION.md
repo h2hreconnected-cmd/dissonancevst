@@ -1,5 +1,24 @@
 ## QA / Regression
 
+### 27.12.2026 — BETA 1.0 перед сборкой
+
+**Локально проверено** на Linux с g++ и C++17, прямой запуск тестовых программ без JUCE.
+
+- [x] Engine, RoomClean, HarmonicEngine, DissonanceCompressor, SaturationEngine, TransientShaper, TruePeakLimiter.
+- [x] PreviewResponseTests — 61 проверка изменения результата на тестовом сигнале, в том числе OPTO MIX и LIMIT с импульсом выше порога.
+- [x] Повторный запуск с AddressSanitizer и UndefinedBehaviorSanitizer. LeakSanitizer отключён из-за ограничения ptrace. Утечки не проверялись.
+- [x] Проверка PreviewResponseTests с -Wall -Wextra -Wpedantic -Werror.
+
+**До выпуска** выполнить после сборки. Изменение массива отсчётов не гарантирует визуальной различимости каждой настройки.
+
+- [ ] Windows VST3 в FL Studio, macOS Universal VST3 в FL Studio и AU в Logic Pro. Проверить установку, сканирование и auval.
+- [ ] Загрузить старый проект, проверить состояние, автоматизацию, undo/redo и сохранение при повторном открытии.
+- [ ] На паузе и при воспроизведении проверить каждый регулятор, смену пресета и возврат из временного RESPONSE. Измерить частоту кадров, CPU и задержку интерфейса.
+- [ ] Проверить переключения COMP и POWER, режимы сатурации и лимитера, SPECTRUM, EQ SOLO, ROOM CLEAN и DE-ESSER LISTEN.
+- [ ] Проверить фильтры, пустой поиск, двойной щелчок, Enter, Esc, импорт, экспорт, сохранение, переименование, удаление и избранное.
+- [ ] Проверить все вкладки ABOUT, отмену смены ключа и сохранение настройки скрытия пресетов.
+- [ ] Повторно открывать и закрывать редактор во время автоматизации, проверить несколько экземпляров, выгрузку и утечки.
+
 ### Build 08.4.1
 
 - [ ] Windows CI и запуск.
@@ -113,3 +132,7 @@ Pending: Windows build, FL Studio launch, PRE/POST spectrum, EQ nodes, DE-ESS ov
 ## 13.12.2026 — 08.5.2 / PRECISION EQ UPDATE
 
 Windows CI #117 SUCCESS (`7ff70af`). GATE removed; 24-band EQ with 9 types, 12–48 dB/oct, SOLO, control bar and dB scale; ABOUT layout and cat tooltip; 30 new factory presets (beta QA). SEND PASS confirmed by developer. ROOM CLEAN and compressor character previously confirmed by users; latest EQ runtime QA pending. macOS parity pending.
+
+## macOS / Logic Pro compatibility audit
+
+Build #27: Clang rejected JUCE_WINDOWS as a C++ expression in two licensing checks. Build #28: platform guard fixed, CI SUCCESS. Source audit: platform macros in Processor and Editor; matching mono/stereo layouts supported. Added native auval gate for aufx Tv01 Tria; result pending. Logic Pro runtime, automation, state recall, latency compensation and Intel runtime remain unverified. No DSP or licensing policy changes in validation update.
