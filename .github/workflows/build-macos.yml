@@ -22,7 +22,7 @@ jobs:
       - name: Configure Universal Binary
         run: cmake -S . -B build -G Xcode -DTRIADA_DSP_ONLY=OFF '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
       - name: Build VST3, AU and tests
-        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 Triada_AU dsp_tests room_tests HarmonicEngine_tests DissonanceCompressor_tests SaturationEngine_tests TransientShaper_tests TruePeakLimiter_tests
+        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 Triada_AU dsp_tests room_tests HarmonicEngine_tests DissonanceCompressor_tests SaturationEngine_tests TransientShaper_tests TruePeakLimiter_tests PreviewResponse_tests
       - name: Test DSP
         run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
       - name: Verify and package bundles
