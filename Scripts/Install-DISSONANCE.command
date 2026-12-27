@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$PWD"
 [[ $(uname -s) == Darwin ]] || { echo 'macOS only'; exit 1; }
-LOG="$HOME/Desktop/DISSONANCE-08.5.2-install.log"
+LOG="$HOME/Desktop/DISSONANCE-BETA-1.0-install.log"
 USE_COLOR=0
 [[ -t 1 && "${TERM:-dumb}" != dumb ]] && USE_COLOR=1
 exec > >(tee -a "$LOG") 2>&1
@@ -22,7 +22,7 @@ banner() {
 ███  ███ ████ ████  ██  █  █ █  █ █  █  ███ ████'
   paint '33' 'B L A C K   E D I T I O N'
   paint '90' 'ADVANCED VOCAL PROCESSOR / macOS UNIVERSAL'
-  paint '37' '1.2 ALPHA  /  BUILD 08.5.2'
+  paint '37' 'BETA 1.0'
   rule
 }
 status() { paint '32' "[ OK ] $*"; }
@@ -32,9 +32,13 @@ pending_dest=''
 pending_backup=''
 rollback_pending() {
   if [[ -n "$pending_dest" ]]; then
-    rm -rf "$pending_dest"
-    if [[ -n "$pending_backup" && -e "$pending_backup" ]]; then
-      mv "$pending_backup" "$pending_dest"
+    if [[ -n "$pending_backup" ]]; then
+      if [[ -e "$pending_backup" || -L "$pending_backup" ]]; then
+        rm -rf "$pending_dest"
+        mv "$pending_backup" "$pending_dest"
+      fi
+    else
+      rm -rf "$pending_dest"
     fi
     pending_dest=''
     pending_backup=''
@@ -72,7 +76,7 @@ read -r -p 'Install, locally sign and remove quarantine from these plugins only?
 found=0
 for format in "${formats[@]}"; do
   if [[ $format == VST3 ]]; then name=DISSONANCE.vst3; folder=VST3; else name=DISSONANCE.component; folder=Components; fi
-  archive="$ROOT/DISSONANCE-08.5.2-macOS-$format.zip"
+  archive="$ROOT/DISSONANCE-BETA-1.0-macOS-$format.zip"
   source="$ROOT/$name"
   if [[ ! -f "$archive" && ! -d "$source" ]]; then
     shopt -s nullglob
@@ -104,8 +108,9 @@ for format in "${formats[@]}"; do
   if [[ -e "$dest" || -L "$dest" ]]; then
     backup="$HOME/Library/Application Support/DISSONANCE/Installer Backups/$(date +%Y%m%d-%H%M%S)-$$/$folder"
     mkdir -p "$backup"
-    mv "$dest" "$backup/"
     pending_backup="$backup/$name"
+    pending_dest="$dest"
+    mv "$dest" "$backup/"
     echo "Previous bundle backed up: $backup"
   fi
   pending_dest="$dest"

@@ -1,0 +1,5 @@
+# DISSONANCE MODE — experimental one-button compressor
+Fourth compressor mode, default off. Separate DSP state, existing compressor modes retained. Selecting another mode disables the override; toggling override off restores previous selection. APVTS parameter DissonanceMode is persisted; legacy state completion and factory preset reset default it off.
+Three linked peak/RMS/history control contours, max(fast,body)+0.5*slow capped at 15 dB. Adaptive harmonic engine with activity-dependent mix, capped +6 dB slow peak-energy matching (not LUFS normalization). No lookahead or added integer host latency; ADAA wet phase response still requires testing. Existing compressor module power and global mix remain effective.
+Experimental coefficients, not validated on vocals. Peak-derived RMS proxy is not true stereo RMS. No dedicated sibilance detector yet. Standalone test: c++ -std=c++17 -O2 Tests/DissonanceCompressorTests.cpp -o dissonance_tests && ./dissonance_tests
+Pending compilation, regression, preset migration, UI/DAW QA, aliasing and CPU tests. No CI requested.

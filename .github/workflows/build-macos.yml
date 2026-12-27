@@ -1,4 +1,4 @@
-name: Build macOS Preview 08.5.2
+name: Build macOS Preview BETA-1.0
 run-name: 'BLACK EDITION · macOS · Build #${{ github.run_number }} · Attempt ${{ github.run_attempt }}'
 on:
   workflow_dispatch:
@@ -22,7 +22,7 @@ jobs:
       - name: Configure Universal Binary
         run: cmake -S . -B build -G Xcode -DTRIADA_DSP_ONLY=OFF '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
       - name: Build VST3, AU and tests
-        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 Triada_AU dsp_tests room_tests
+        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 Triada_AU dsp_tests room_tests HarmonicEngine_tests DissonanceCompressor_tests SaturationEngine_tests TransientShaper_tests TruePeakLimiter_tests
       - name: Test DSP
         run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
       - name: Verify and package bundles
@@ -40,9 +40,9 @@ jobs:
             codesign --verify --strict "$bundle"
             ditto "$bundle" "staging/$(basename "$bundle")"
           done
-          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.vst3 dist/DISSONANCE-08.5.2-macOS-VST3.zip
-          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.component dist/DISSONANCE-08.5.2-macOS-AU.zip
-          ditto -c -k --sequesterRsrc Scripts/Install-DISSONANCE.command dist/DISSONANCE-08.5.2-macOS-Beta-Installer.zip
+          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.vst3 dist/DISSONANCE-BETA-1.0-macOS-VST3.zip
+          ditto -c -k --sequesterRsrc --keepParent staging/DISSONANCE.component dist/DISSONANCE-BETA-1.0-macOS-AU.zip
+          ditto -c -k --sequesterRsrc Scripts/Install-DISSONANCE.command dist/DISSONANCE-BETA-1.0-macOS-Beta-Installer.zip
           (cd dist && shasum -a 256 *.zip > SHA256.txt)
       - name: Validate Audio Unit for Logic Pro
         shell: bash
@@ -81,6 +81,6 @@ jobs:
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
-          name: DISSONANCE-08.5.2-macOS-Preview
+          name: DISSONANCE-BETA-1.0-macOS-Preview
           path: dist/
           if-no-files-found: error

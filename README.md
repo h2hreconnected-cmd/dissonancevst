@@ -1,3 +1,7 @@
+# DISSONANCE BLACK EDITION — BETA 1.0 macOS
+
+Universal VST3/AU beta candidate. Extract installer ZIP, place BETA-1.0 VST3/AU ZIPs beside the command, close hosts and select format. Validation and DAW QA pending.
+
 <div align="center">
 
 <img src="Assets/Branding/Signature.svg" width="120" alt="DISSONANCE Signature Symbol">
