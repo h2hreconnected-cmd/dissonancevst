@@ -8,7 +8,7 @@
 
 ### BETA 1.0 / BLACK EDITION
 
-**HARMONIC ENGINE UPDATE**
+**BETA 1.0 · Предварительная версия интерфейса**
 
 ![Version](https://img.shields.io/badge/VERSION-BETA_1.0-151515?style=for-the-badge)
 ![Format](https://img.shields.io/badge/FORMAT-VST3%20%2F%20AU-303030?style=for-the-badge)
@@ -33,6 +33,8 @@ DISSONANCE — локальный вокальный процессор для �
 
 ## Скачать / Downloads
 
+Следующие ссылки относятся к предыдущей итерации. Новый интерфейс пока доступен только в исходниках.
+
 | Платформа | BETA 1.0 — CI |
 |---|---|
 | Windows x64 / VST3 | [Build #120](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52149431890) |
@@ -41,6 +43,17 @@ DISSONANCE — локальный вокальный процессор для �
 Ссылки ведут на запуски CI, а не гарантированно готовые архивы. Скачивайте артефакты только успешных запусков. Постоянные релизы: [Releases](https://github.com/h2hreconnected-cmd/dissonancevst/releases). BETA 1.0 ещё не объявлена опубликованным релизом.
 
 ## Что нового / What's new
+
+### Как настроить обработку
+
+- **RESPONSE** показывает реакцию эффекта на тестовый сигнал 48 кГц даже на паузе. Серый график показывает вход, золотой показывает выход. При вращении ручки из SPECTRUM или DYNAMICS предпросмотр появляется временно. Кнопка RESPONSE оставляет его открытым.
+- Для COMP, TRANSIENT SHAPER, DE-ESSER, SATURATION и LIMITER моделируется выбранный эффект отдельно, даже при его обходе. GLOBAL показывает цепочку с текущими переключателями и EQ без ROOM CLEAN. Для звука самого проекта откройте SPECTRUM и выберите PRE, POST или BOTH.
+- В EQ перетаскивайте точку частоты и усиления, колесом меняйте Q. В ROOM CLEAN линия REDUCTION показывает заданное ослабление. Реальное подавление зависит от сигнала и профиля шума.
+- В COMP кнопка TRANSIENT SHAPER открывает панель. POWER включает обработку транзиентов независимо от выбора компрессора. DM означает Dissonance Mode. В SATURATION доступны семь кнопок. Harmonic Balance работает в TUBE, TAPE, TRANS, SOFT и DM.
+- **PRESETS** открывает библиотеку на всё окно. Выберите категорию, введите часть названия и загрузите пресет двойным щелчком или Enter. Справа указано имя загруженного пресета. SAVE AS создаёт копию, FAVORITE меняет избранное для загруженного пресета. Esc закрывает библиотеку.
+- В ABOUT откройте LICENSE для смены ключа или SETTINGS для скрытия заводских пресетов. Пользовательские пресеты останутся видны.
+
+### Движок обработки
 
 | Технология | Реализация |
 |---|---|
@@ -63,7 +76,7 @@ DISSONANCE — локальный вокальный процессор для �
 | TRANSIENT SHAPER | Новый код; QA ожидается |
 | SATURATION 2.0 | Новый код; QA ожидается |
 | LIMITER | LEGACY / TRUE PEAK; QA ожидается |
-| PRESET MANAGER (TEST) | 30 заводских пресетов, пользовательские пресеты и избранное |
+| PRESET LIBRARY | 30 заводских пресетов, пользовательские пресеты и избранное |
 | GLOBAL | Input / Output / Mix; LOW LATENCY |
 | AI | Не активирован |
 
@@ -99,7 +112,7 @@ flowchart TD
 
 Требуется macOS 11+ (целевой deployment target), Intel или Apple Silicon.
 
-1. Скачайте VST3/AU и Beta-Installer ZIP из успешного macOS запуска.
+1. Для FL Studio скачайте VST3, для Logic Pro — AU. Добавьте Beta-Installer ZIP из того же успешного запуска.
 2. Распакуйте installer, оставьте ZIP выбранных форматов рядом с Install-DISSONANCE.command.
 3. Закройте FL Studio и Logic Pro, запустите installer.
 4. Выберите 1 — VST3, 2 — AU, 3 — BOTH, 0 — CANCEL.
@@ -118,7 +131,7 @@ flowchart TD
 
 ## Engineering / QA
 
-Семь CTest целей: Engine, RoomClean и пять новых DSP-тестов. CI проверяет сборку и упаковку; macOS дополнительно проверяет AU. Отдельно необходимы DAW QA, измерения алиасинга, задержки, CPU, переключения режимов и миграция пресетов.
+В CTest зарегистрированы восемь тестовых программ, включая 61 проверку графиков PreviewResponse. CI проверяет сборку и упаковку; macOS дополнительно проверяет AU. Отдельно необходимы DAW QA, измерения алиасинга, задержки, CPU, переключения режимов и миграция пресетов.
 
 **Основные референсы для проверки и развития:**
 
@@ -168,7 +181,7 @@ ctest --test-dir build-dsp -C Release --output-on-failure
 
 ### B E T A · T E S T E R S
 
-**[ДЕЛИКЕЙТ](https://soundcloud.com/ecchisoulja) · [HNOEA](https://soundcloud.com/hnoea) · [GOTHSCARE](https://soundcloud.com/huntedmydreams) · [СТАС YO YO](https://instagram.com/yunowaitmepls)**
+**[ДЕЛИКЕЙТ](https://soundcloud.com/ecchisoulja) · [HNOEA](https://soundcloud.com/hnoea) · [GOTHSCARE](https://soundcloud.com/huntedmydreams)**
 
 *Благодарность за участие в тестировании и развитии проекта.*
 
