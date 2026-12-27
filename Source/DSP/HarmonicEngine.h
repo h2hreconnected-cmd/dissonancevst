@@ -8,11 +8,11 @@ namespace triada {
 // ADAA1 for a piecewise rational soft clipper with asymmetric knees.
 struct HarmonicEngine {
  struct Settings {
-  float driveDb=0.f, balance=0.f, mix=0.f, outputDb=0.f, adaptive=0.f;
+  float driveDb=0.f, balance=0.f, mix=0.f, outputDb=0.f, adaptive=0.f, kneeScale=1.f;
  };
  struct Channel { double previous=0, dcInput=0, dcOutput=0; bool primed=false; };
  std::array<Channel,2> channels{};
- double sr=48000, drive=1, balance=0, mix=0, output=1, adaptive=0, envelope=0;
+ double sr=48000, drive=1, balance=0, mix=0, output=1, adaptive=0, envelope=0, kneeScale=1;
  double smoothCoef=0, attackCoef=0, releaseCoef=0, dcCoef=0;
  Settings target{};
  static double finite(double x,double fallback=0) noexcept {return std::isfinite(x)?x:fallback;}
@@ -31,7 +31,7 @@ struct HarmonicEngine {
   target.balance=float(std::clamp(finite(s.balance),-1.,1.));
   target.mix=float(std::clamp(finite(s.mix),0.,1.));
   target.outputDb=float(std::clamp(finite(s.outputDb),-24.,12.));
-  target.adaptive=float(std::clamp(finite(s.adaptive),0.,1.));
+  target.adaptive=float(std::clamp(finite(s.adaptive),0.,1.));target.kneeScale=float(std::clamp(finite(s.kneeScale,1),.2,4.));
  }
  // f(z)=z/(1+k*abs(z)); F is its continuous antiderivative.
  static double shape(double z,double kp,double kn) noexcept {
@@ -58,12 +58,12 @@ struct HarmonicEngine {
   balance=follow(balance,target.balance,smoothCoef);
   mix=follow(mix,target.mix,smoothCoef);
   output=follow(output,gain(target.outputDb),smoothCoef);
-  adaptive=follow(adaptive,target.adaptive,smoothCoef);
+  adaptive=follow(adaptive,target.adaptive,smoothCoef);kneeScale=follow(kneeScale,target.kneeScale,smoothCoef);
   // Reduce drive on loud material, never boost quiet/noisy material.
   double d=1.+(drive-1.)/(1.+adaptive*4.*envelope);
   // Negative balance increases asymmetry; positive favours odd symmetry.
   double asym=.8*std::max(0.,-balance);
-  double k=.35+.35*std::max(0.,balance);
+  double k=(.35+.35*std::max(0.,balance))*kneeScale;
   double kp=k*(1.+asym),kn=k*(1.-asym);
   for(int c=0;c<count;++c){
    auto& st=channels[c]; double x=finite(in[c]), z=std::clamp(x*d,-64.,64.);
