@@ -142,7 +142,9 @@ flowchart TD
 
 Windows: Visual Studio 2022 x64. macOS: Xcode, Universal x86_64/arm64. JUCE 8.0.6, CMake 3.22+.
 
-Для запуска восьми тестовых программ без сборки плагина выполните\n\n```sh
+Для запуска восьми тестовых программ без сборки плагина выполните
+
+```sh
 cmake -S . -B build-dsp -DTRIADA_DSP_ONLY=ON
 cmake --build build-dsp --config Release
 ctest --test-dir build-dsp -C Release --output-on-failure
