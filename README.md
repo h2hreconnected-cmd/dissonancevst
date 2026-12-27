@@ -1,88 +1,112 @@
 <div align="center">
 
-<img src="Assets/Branding/Signature.svg" width="120" alt="DISSONANCE Signature Symbol">
+<img src="Assets/Branding/Signature.svg" width="92" alt="">
 
 # D I S S O N A N C E
 
-**ADVANCED VOCAL PROCESSOR**
+**ADVANCED VOCAL PROCESSOR**  
+BLACK EDITION · BETA 1.0 · PRE-FINAL
 
-### BETA 1.0 / BLACK EDITION
+[![Windows x64 · VST3](https://img.shields.io/badge/Windows_x64-VST3-c5a36d?style=for-the-badge&labelColor=181818)](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52160731051/artifacts/17995299624)
+[![macOS Universal · VST3 + AU](https://img.shields.io/badge/macOS_Universal-VST3_+_AU-c5a36d?style=for-the-badge&labelColor=181818)](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52160728759/artifacts/17996735874)
 
-**BETA 1.0 · Предварительная версия интерфейса**
-
-![Version](https://img.shields.io/badge/VERSION-BETA_1.0-151515?style=for-the-badge)
-![Format](https://img.shields.io/badge/FORMAT-VST3%20%2F%20AU-303030?style=for-the-badge)
-![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS%20%2F%20macOS-202020?style=for-the-badge)
-![Status](https://img.shields.io/badge/STATUS-BETA_CANDIDATE-505050?style=for-the-badge)
-
-**Разработка: эти разногласия**
-
-07.12.2026 — настоящее время
+[Установка](#установка) · [Первый трек](#первый-трек) · [Пресеты](#пресеты) · [Бета-тест](#бета-тест) · [История версий](Docs/CHANGELOG.md)
 
 </div>
 
----
+**DISSONANCE** объединяет шумоподавление, эквалайзер, динамическую обработку и сатурацию вокала в одном окне. Слева видно, как меняется сигнал, справа можно настроить выбранный эффект. График **RESPONSE** работает даже на паузе.
 
-> **ACTIVE DEVELOPMENT / BETA CANDIDATE**
->
-> BETA 1.0 — экспериментальное обновление. Исходники интегрированы; успешная компиляция, DSP QA и проверка в DAW необходимы до публикации. Внутренняя версия плагина 1.3.0 сохраняет последовательность обновлений после 1.2.0.
+## Скачать
 
-## О проекте / About
+| Платформа | Комплект | Проверка сборки |
+|---|---|---|
+| [Windows x64 · скачать ZIP](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52160731051/artifacts/17995299624) | VST3 для FL Studio | [#121](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52160731051) · 8/8 тестов |
+| [macOS Universal · скачать ZIP](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52160728759/artifacts/17996735874) | VST3, AU и установщик для Intel и Apple Silicon | [#35](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52160728759) · 8/8 тестов · AU прошёл `auval` |
 
-DISSONANCE — локальный вокальный процессор для записи, сведения и творческой обработки голоса. Эквализация, динамика, спектральное подавление шума и гармоническое окрашивание объединены в одном интерфейсе. C++17 / JUCE, mono/stereo. Целевые DAW: FL Studio 26 и Logic Pro.
+Для скачивания из GitHub Actions войдите в GitHub. У архивов ограниченный срок хранения. Опубликованные версии ищите в [Releases](https://github.com/h2hreconnected-cmd/dissonancevst/releases).
 
-## Скачать / Downloads
+> **Предфинальная бета** · 27 декабря 2026  
+> Проверка в FL Studio и Logic Pro продолжается. Перед открытием старой сессии сохраните копию проекта.
 
-Следующие ссылки относятся к предыдущей итерации. Новый интерфейс пока доступен только в исходниках.
+## Установка
 
-| Платформа | BETA 1.0 — CI |
-|---|---|
-| Windows x64 / VST3 | [Build #120](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52149431890) |
-| macOS Universal / VST3 + AU + Installer | [Build #34](https://github.com/h2hreconnected-cmd/dissonancevst/actions/runs/52149477085) |
+### Windows · FL Studio
 
-Ссылки ведут на запуски CI, а не гарантированно готовые архивы. Скачивайте артефакты только успешных запусков. Постоянные релизы: [Releases](https://github.com/h2hreconnected-cmd/dissonancevst/releases). BETA 1.0 ещё не объявлена опубликованным релизом.
+1. Закройте FL Studio. Распакуйте архив GitHub, затем вложенный ZIP с плагином.
+2. Скопируйте папку `DISSONANCE.vst3` целиком в `C:\Program Files\Common Files\VST3\`.
+3. В FL Studio откройте **Options → Manage plugins → Find installed plugins**. Добавьте DISSONANCE в слот микшера.
 
-## Что нового / What's new
+### macOS · FL Studio и Logic Pro
 
-### Как настроить обработку
+1. Закройте обе DAW. Распакуйте архив GitHub и вложенный архив **Beta-Installer**.
+2. Положите `Install-DISSONANCE.command` рядом с архивами **VST3** и **AU**. Оба архива с плагинами оставьте запакованными.
+3. Запустите установщик. Выберите **1** для FL Studio, **2** для Logic Pro, **3** для обоих форматов или **0** для отмены.
+4. В FL Studio запустите **Find installed plugins**. В Logic Pro откройте **Plug-in Manager** и при необходимости выполните **Reset & Rescan Selection**.
 
-- **RESPONSE** показывает реакцию эффекта на тестовый сигнал 48 кГц даже на паузе. Серый график показывает вход, золотой показывает выход. При вращении ручки из SPECTRUM или DYNAMICS предпросмотр появляется временно. Кнопка RESPONSE оставляет его открытым.
-- Для COMP, TRANSIENT SHAPER, DE-ESSER, SATURATION и LIMITER моделируется выбранный эффект отдельно, даже при его обходе. GLOBAL показывает цепочку с текущими переключателями и EQ без ROOM CLEAN. Для звука самого проекта откройте SPECTRUM и выберите PRE, POST или BOTH.
-- В EQ перетаскивайте точку частоты и усиления, колесом меняйте Q. В ROOM CLEAN линия REDUCTION показывает заданное ослабление. Реальное подавление зависит от сигнала и профиля шума.
-- В COMP кнопка TRANSIENT SHAPER открывает панель. POWER включает обработку транзиентов независимо от выбора компрессора. DM означает Dissonance Mode. В SATURATION доступны семь кнопок. Harmonic Balance работает в TUBE, TAPE, TRANS, SOFT и DM.
-- **PRESETS** открывает библиотеку на всё окно. Выберите категорию, введите часть названия и загрузите пресет двойным щелчком или Enter. Справа указано имя загруженного пресета. SAVE AS создаёт копию, FAVORITE меняет избранное для загруженного пресета. Esc закрывает библиотеку.
-- В ABOUT откройте LICENSE для смены ключа или SETTINGS для скрытия заводских пресетов. Пользовательские пресеты останутся видны.
+<details>
+<summary>Пути установки, подпись и журнал macOS</summary>
 
-### Движок обработки
+- Целевая система — macOS 11 и новее. Используется локальная подпись ad-hoc без нотарификации Apple.
+- VST3 — `~/Library/Audio/Plug-Ins/VST3/`
+- AU — `~/Library/Audio/Plug-Ins/Components/`
+- Журнал — `~/Desktop/DISSONANCE-BETA-1.0-install.log`
 
-| Технология | Реализация |
-|---|---|
-| [HARMONIC ENGINE](Docs/HARMONIC-ENGINE.md) | Адаптивный waveshaping, ADAA, DC blocker |
-| [DISSONANCE MODE](Docs/DISSONANCE-MODE.md) | Однокнопочный компрессор FAST / BODY / SLOW, гармоники, ограниченная компенсация уровня |
-| [SATURATION 2.0](Docs/SATURATION-2.md) | LEGACY, TUBE, TAPE, TRANSISTOR, SOFT CLIP, HARD CLIP, DISSONANCE; Harmonic Balance |
-| [TRANSIENT SHAPER](Docs/TRANSIENT-SHAPER.md) | ATTACK / SUSTAIN / MIX, независимое включение |
-| [TRUE PEAK LIMITER](Docs/TRUE-PEAK-LIMITER.md) | 4-фазная FIR интерполяция, консервативное ограничение без lookahead |
+При установке AU скрипт запускает проверку `auval`. Отмена сохраняет уже установленные форматы.
 
-Все пять разработок требуют измерений и прослушивания. TUBE/TAPE — математические модели, не точные эмуляции. True Peak не сертифицирован по BS.1770. Auto Gain не является LUFS-нормализацией.
+</details>
 
-## MODULE DEVELOPMENT STATUS
+### Активация
 
-| Модуль | Статус BETA 1.0 |
-|---|---|
-| ROOM CLEAN | Ранее проверен тестерами; регрессия ожидается |
-| PRECISION EQ | 24 полосы, 9 типов, 12–48 dB/oct, SOLO, PRE/POST/BOTH |
-| COMPRESSOR | CLEAN / FET / OPTO + экспериментальный DISSONANCE |
-| DE-ESSER | Frequency / Threshold / Range, Adaptive, Split/Wide, Listen |
-| TRANSIENT SHAPER | Новый код; QA ожидается |
-| SATURATION 2.0 | Новый код; QA ожидается |
-| LIMITER | LEGACY / TRUE PEAK; QA ожидается |
-| PRESET LIBRARY | 30 заводских пресетов, пользовательские пресеты и избранное |
-| GLOBAL | Input / Output / Mix; LOW LATENCY |
-| AI | Не активирован |
+Напишите разработчику в [SoundCloud](https://soundcloud.com/hollalottahash) за персональным ключом **BLACK EDITION** или **BETA ROOM CLEAN**. Введите его при первом запуске. Для смены ключа откройте **ABOUT → LICENSE**.
 
-Новые режимы по умолчанию не заменяют legacy-обработку. Совместимость старых проектов необходимо подтвердить тестами. Проценты готовности ALPHA не переносятся автоматически на BETA.
+*For a personal beta key, [message the developer on SoundCloud](https://soundcloud.com/hollalottahash).*
 
-## DSP signal flow
+## Первый трек
+
+Поставьте на повтор короткую фразу с тихим началом, громким словом и заметной «с». На ней удобно проверить сразу три вещи.
+
+| Что слышно | Что попробовать | Куда смотреть |
+|---|---|---|
+| Начало слова теряется | В **COMP → TRANSIENT SHAPER** включите **POWER** и немного поднимите **ATTACK** | В **RESPONSE** сравните начало серой и золотой кривых |
+| Громкое слово выпрыгивает из микса | В **COMP → CLEAN** опускайте **THRESHOLD**, затем подстройте **RELEASE** | В **DYNAMICS** проверьте, успевает ли компрессор отпустить сигнал до следующего слова |
+| «С» режет слух | В **DE-ESSER** включите **LISTEN**, найдите частоту свиста и выключите прослушивание | В **SPECTRUM** сравните **PRE** и **POST**, затем подберите **RANGE** на слух |
+
+**RESPONSE** показывает вход серым, выход золотым. Отдельный экземпляр движка обрабатывает тестовый сигнал 48 кГц. Так можно настроить эффект даже при включённом обходе. **GLOBAL** показывает цепочку с текущими переключателями и EQ без ROOM CLEAN.
+
+**SPECTRUM** показывает звук проекта. Выберите **BOTH**, чтобы наложить вход и выход. При вращении ручки в режиме спектра или динамики временно появляется **RESPONSE**.
+
+### Ещё четыре инструмента
+
+- **ROOM CLEAN** · Найдите паузу с фоновым шумом и используйте **LEARN NOISE**. Линия **REDUCTION** показывает заданное ослабление. Модуль доступен с ключом BETA ROOM CLEAN.
+- **PRECISION EQ** · 24 полосы. Перетаскивайте точку по частоте и усилению, колесом меняйте Q. **SOLO** помогает услышать выбранную полосу.
+- **SATURATION** · Сравните LEGACY, TUBE, TAPE, TRANS, SOFT, HARD и DM при одинаковой громкости. **HARMONIC BALANCE** доступен в TUBE, TAPE, TRANS, SOFT и DM.
+- **LIMITER** · Выберите LEGACY или TRUE PEAK. В режиме TRUE PEAK ограничитель работает после глобального MIX. Алгоритм пока не сертифицирован по BS.1770.
+
+**DM** означает Dissonance Mode. В компрессоре это автоматическая обработка динамики, в сатурации — адаптивная окраска сигнала.
+
+## Пресеты
+
+Откройте **PRESETS** на всё окно. Слева выберите категорию, в центре найдите пресет по имени и загрузите двойным щелчком или **Enter**. Справа видно имя загруженного пресета. Звёздочка рядом с именем означает, что настройки изменились.
+
+- **SAVE AS** сохраняет копию под новым именем. **SAVE** обновляет пользовательский пресет.
+- **FAVORITE** добавляет загруженный пресет в избранное или убирает его оттуда.
+- **ABOUT → SETTINGS** позволяет скрыть 30 заводских пресетов. Пользовательская библиотека останется на месте.
+- **Esc** закрывает библиотеку.
+
+## Бета-тест
+
+- [ ] Открыть копию старого проекта и сверить настройки и автоматизацию.
+- [ ] Покрутить ручки на паузе и при воспроизведении. Проверить возврат к спектру.
+- [ ] Переключить CLEAN, FET, OPTO и DM. Проверить независимое включение TRANSIENT SHAPER.
+- [ ] Сохранить свой пресет, перезапустить DAW и загрузить его снова.
+- [ ] Открыть несколько экземпляров плагина и по очереди закрыть их окна.
+
+[Сообщить об ошибке](https://github.com/h2hreconnected-cmd/dissonancevst/issues) · Укажите номер сборки, ОС, DAW, формат плагина, частоту дискретизации и размер буфера. Опишите, что нажали, чего ожидали и что произошло. Ключ активации на скриншоте закройте.
+
+## Под капотом
+
+<details>
+<summary>Маршрут сигнала и алгоритмы</summary>
 
 ```mermaid
 flowchart TD
@@ -99,41 +123,43 @@ flowchart TD
 
 Схема показывает основной тракт с включённым TRUE PEAK; LEGACY limiter расположен до глобального MIX. Режимы прослушивания имеют отдельную маршрутизацию. Новые алгоритмы не добавляют целочисленной задержки по архитектуре; фактическая задержка и фазовый отклик требуют QA. ROOM CLEAN может добавлять задержку.
 
-## Установка / Installation
+| Технология | Реализация |
+|---|---|
+| [HARMONIC ENGINE](Docs/HARMONIC-ENGINE.md) | Адаптивный waveshaping, ADAA, DC blocker |
+| [DISSONANCE MODE](Docs/DISSONANCE-MODE.md) | Однокнопочный компрессор FAST / BODY / SLOW, гармоники, ограниченная компенсация уровня |
+| [SATURATION 2.0](Docs/SATURATION-2.md) | LEGACY, TUBE, TAPE, TRANSISTOR, SOFT CLIP, HARD CLIP, DISSONANCE; Harmonic Balance |
+| [TRANSIENT SHAPER](Docs/TRANSIENT-SHAPER.md) | ATTACK / SUSTAIN / MIX, независимое включение |
+| [TRUE PEAK LIMITER](Docs/TRUE-PEAK-LIMITER.md) | 4-фазная FIR интерполяция, консервативное ограничение без lookahead |
 
-### Windows x64 — FL Studio
+Все пять разработок требуют измерений и прослушивания. TUBE/TAPE — математические модели, не точные эмуляции. True Peak не сертифицирован по BS.1770. Auto Gain не является LUFS-нормализацией.
 
-1. Скачайте успешный Windows artifact и распакуйте ZIP.
-2. Закройте DAW. Скопируйте полный пакет DISSONANCE.vst3 в `C:\Program Files\Common Files\VST3\`.
-3. FL Studio → Manage plugins → Find installed plugins.
-4. Откройте DISSONANCE и активируйте при необходимости.
+</details>
 
-### macOS Universal — FL Studio / Logic Pro
+<details>
+<summary>Сборка и тесты для разработчиков</summary>
 
-Требуется macOS 11+ (целевой deployment target), Intel или Apple Silicon.
+Внутренняя версия **1.3.0** сохраняет последовательность обновлений после 1.2.0. Ветка Windows — `development/harmonic-engine`, ветка macOS — `macos-preview`.
 
-1. Для FL Studio скачайте VST3, для Logic Pro — AU. Добавьте Beta-Installer ZIP из того же успешного запуска.
-2. Распакуйте installer, оставьте ZIP выбранных форматов рядом с Install-DISSONANCE.command.
-3. Закройте FL Studio и Logic Pro, запустите installer.
-4. Выберите 1 — VST3, 2 — AU, 3 — BOTH, 0 — CANCEL.
-5. Подтвердите установку доверенных пакетов. Инсталлер проверяет архитектуры, локальную подпись и выполняет AU validation.
-6. Повторно просканируйте плагины в FL Studio или Logic Pro Plug-in Manager.
+Windows: Visual Studio 2022 x64. macOS: Xcode, Universal x86_64/arm64. JUCE 8.0.6, CMake 3.22+.
 
-Пути: `~/Library/Audio/Plug-Ins/VST3/` и `~/Library/Audio/Plug-Ins/Components/`. Лог: `~/Desktop/DISSONANCE-BETA-1.0-install.log`. Подпись ad-hoc, без нотарификации Apple. Отмена не удаляет уже завершённые установки других форматов. Runtime QA инсталлера ожидается.
+Для запуска восьми тестовых программ без сборки плагина выполните\n\n```sh
+cmake -S . -B build-dsp -DTRIADA_DSP_ONLY=ON
+cmake --build build-dsp --config Release
+ctest --test-dir build-dsp -C Release --output-on-failure
+```
 
-## Активация / Activation
+</details>
 
-**RU:** Ключи BLACK EDITION и BETA ROOM CLEAN выдаются индивидуально разработчиком через [SoundCloud DM](https://soundcloud.com/hollalottahash).
+<details>
+<summary>Документация и инженерные источники</summary>
 
-**EN:** Contact the developer via [SoundCloud DMs](https://soundcloud.com/hollalottahash) for individual BLACK EDITION and BETA ROOM CLEAN license keys.
-
-**DISSONANCE SERIES:** [BLACK EDITION](https://github.com/h2hreconnected-cmd/dissonancevst) · [WPE](https://github.com/h2hreconnected-cmd/dissonance-wpe)
-
-## Engineering / QA
-
-В CTest зарегистрированы восемь тестовых программ, включая 61 проверку графиков PreviewResponse. CI проверяет сборку и упаковку; macOS дополнительно проверяет AU. Отдельно необходимы DAW QA, измерения алиасинга, задержки, CPU, переключения режимов и миграция пресетов.
-
-**Основные референсы для проверки и развития:**
+- [HISTORY](Docs/HISTORY.md)
+- [CHANGELOG](Docs/CHANGELOG.md)
+- [BUG-TRACKER](Docs/BUG-TRACKER.md)
+- [QA-REGRESSION](Docs/QA-REGRESSION.md)
+- [ROADMAP](Docs/ROADMAP.md)
+- [DSP-ARCHITECTURE](Docs/DSP-ARCHITECTURE.md)
+- [TECHNICAL-SPECS](Docs/TECHNICAL-SPECS.md)
 
 - [Cohen, 2003 — Improved Minima Controlled Recursive Averaging](https://doi.org/10.1109/TSA.2003.811544).
 - [Martin, 2001 — Noise Power Spectral Density Estimation Based on Optimal Smoothing and Minimum Statistics](https://doi.org/10.1109/89.928915).
@@ -148,44 +174,18 @@ flowchart TD
 
 Референсы описывают принципы, а не доказывают качество конкретной реализации. Калибровка, измерения и QA ведутся отдельно: [DSP Architecture](Docs/DSP-ARCHITECTURE.md), [QA](Docs/QA-REGRESSION.md).
 
-
-## Документация
-
-- [HISTORY](Docs/HISTORY.md)
-- [CHANGELOG](Docs/CHANGELOG.md)
-- [BUG-TRACKER](Docs/BUG-TRACKER.md)
-- [QA-REGRESSION](Docs/QA-REGRESSION.md)
-- [ROADMAP](Docs/ROADMAP.md)
-- [DSP-ARCHITECTURE](Docs/DSP-ARCHITECTURE.md)
-- [TECHNICAL-SPECS](Docs/TECHNICAL-SPECS.md)
-
-## Сборка / Build
-
-Windows: Visual Studio 2022 x64. macOS: Xcode, Universal x86_64/arm64. JUCE 8.0.6, CMake 3.22+.
-
-```sh
-cmake -S . -B build-dsp -DTRIADA_DSP_ONLY=ON
-cmake --build build-dsp --config Release
-ctest --test-dir build-dsp -C Release --output-on-failure
-```
-
-История ALPHA сохранена в CHANGELOG и Git.
+</details>
 
 ---
 
 <div align="center">
 
-## Авторы
+**DISSONANCE · эти разногласия**
 
-**Developer: эти разногласия**
-
-### B E T A · T E S T E R S
-
+Спасибо за тестирование  
 **[ДЕЛИКЕЙТ](https://soundcloud.com/ecchisoulja) · [HNOEA](https://soundcloud.com/hnoea) · [GOTHSCARE](https://soundcloud.com/huntedmydreams)**
 
-*Благодарность за участие в тестировании и развитии проекта.*
-
-*Special thanks for testing and supporting the development of DISSONANCE.*
+[BLACK EDITION](https://github.com/h2hreconnected-cmd/dissonancevst) · [WPE](https://github.com/h2hreconnected-cmd/dissonance-wpe) · [SoundCloud](https://soundcloud.com/hollalottahash)
 
 © 2026 РАЗНОГЛАСИЯ
 
