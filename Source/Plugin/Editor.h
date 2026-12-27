@@ -13,7 +13,6 @@
 #define DISSONANCE_REDO_HINT "Redo (Ctrl+Shift+Z)"
 #endif
 #include "AboutCat.h"
-#include "AboutGallery.h"
 #include "PreviewResponse.h"
 #include "PresetStorage.h"
 #pragma once
@@ -391,13 +390,7 @@ public:
    }else if(aboutPage==3){
      g.drawText("Hide factory presets and keep your own library visible.",270,161,540,26,juce::Justification::centredLeft);
    }
-   juce::Image portrait;
-   if(aboutPage==1)portrait=juce::ImageCache::getFromMemory(AboutCat::png,int(sizeof(AboutCat::png)));
-   else{
-     auto gallery=juce::ImageCache::getFromMemory(AboutGallery::jpeg,int(sizeof(AboutGallery::jpeg)));
-     int frame=aboutPage==0?0:aboutPage-1;
-     if(gallery.isValid())portrait=gallery.getClippedImage(juce::Rectangle<int>(270*frame,0,270,270));
-   }
+   const auto portrait=juce::ImageCache::getFromMemory(AboutCat::png,int(sizeof(AboutCat::png)));
    if(portrait.isValid())g.drawImageWithin(portrait,878,100,300,270,juce::RectanglePlacement::centred);
  }
  void setupCreditLinks(){const char* names[]={u8"ДЕЛИКЕЙТ",u8"HNOEA",u8"GOTHSCARE",u8"DEVELOPER / SOUNDCLOUD"};const char* urls[]={"https://soundcloud.com/ecchisoulja","https://soundcloud.com/hnoea","https://soundcloud.com/huntedmydreams","https://soundcloud.com/hollalottahash"};for(int i=0;i<4;++i){auto& link=creditLinks[i];link.setButtonText(juce::String::fromUTF8(names[i]));link.setTooltip(urls[i]);link.onClick=[url=juce::String(urls[i])]{juce::URL(url).launchInDefaultBrowser();};addChildComponent(link);}}
