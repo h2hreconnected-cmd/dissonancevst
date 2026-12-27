@@ -3,7 +3,7 @@ run-name: 'BLACK EDITION · Windows · Build #${{ github.run_number }} · Attemp
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, development/harmonic-engine]
     paths-ignore:
       - '**/*.md'
       - 'Docs/**'
@@ -21,7 +21,7 @@ jobs:
       - name: Configure (JUCE downloaded automatically)
         run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DTRIADA_DSP_ONLY=OFF
       - name: Build Release
-        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 dsp_tests room_tests
+        run: cmake --build build --config Release --parallel 2 --target Triada_VST3 dsp_tests room_tests HarmonicEngine_tests DissonanceCompressor_tests SaturationEngine_tests TransientShaper_tests TruePeakLimiter_tests
       - name: Test DSP
         run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
       - name: Verify and package complete VST3 bundle
@@ -43,12 +43,12 @@ jobs:
             if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x8664) { throw 'Not an AMD64 PE binary' }
           } finally { $reader.Dispose() }
           New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -LiteralPath $bundle.FullName -DestinationPath dist/Triada-Windows-x64.zip -Force
-          Get-FileHash dist/Triada-Windows-x64.zip -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+          Compress-Archive -LiteralPath $bundle.FullName -DestinationPath dist/DISSONANCE-BETA-1.0-Windows-x64.zip -Force
+          Get-FileHash dist/DISSONANCE-BETA-1.0-Windows-x64.zip -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
       - name: Upload VST3 ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Triada-Windows-x64
+          name: DISSONANCE-BETA-1.0-Windows-x64
           path: dist/
           if-no-files-found: error
           retention-days: 30

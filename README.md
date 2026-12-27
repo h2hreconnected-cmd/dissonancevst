@@ -1,3 +1,9 @@
+# DISSONANCE BLACK EDITION — BETA 1.0
+
+Experimental beta candidate. Builds and DAW QA pending. New: Harmonic Engine, DISSONANCE compressor mode, SATURATION 2.0, TRANSIENT SHAPER, experimental TRUE PEAK limiter. Existing presets default to legacy processing. Windows VST3; macOS Universal VST3/AU with installer. Numeric host version 1.3.0 preserves monotonic upgrade from 1.2.0.
+
+## Previous alpha documentation
+
 <div align="center">
 
 <img src="Assets/Branding/Signature.svg" width="120" alt="DISSONANCE Signature Symbol">
